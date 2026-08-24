@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDR for EPC Companies & Industrial Manufacturers — Export Pipeline Development | GlobalSDO</title>
+<meta name="description" content="GlobalSDO builds structured export pipelines for EPC companies and industrial manufacturers. Engineering-fluent SDR team, dedicated pod model, multi-stakeholder outreach to procurement, plant ops, and project engineering. Book a pipeline strategy call.">
+<meta property="og:title" content="SDR for EPC Companies & Industrial Manufacturers | GlobalSDO">
+<meta property="og:description" content="GlobalSDO builds structured export pipelines for EPC companies and industrial manufacturers. Engineering-fluent SDR team, dedicated pod model, multi-stakeholder outreach to procurement, plant ops, and project engineering.">
+<meta property="og:image" content="assets/epc-hero-pipeline.jpg">
+<!-- DEPLOY STEP: replace og:url with live absolute URL -->
+<meta property="og:url" content="">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e3e1d4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23cd3e2d'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui' font-weight='700' font-size='14' fill='%23e3e1d4'>G</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;1,600&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --brand-bg: #e3e1d4;
+    --brand-fg: #1c1c1c;
+    --brand-accent: #cd3e2d;
+    --brand-accent-hover: #b33325;
+    --brand-accent-muted: rgba(205, 62, 45, 0.12);
+    --brand-surface: #d8d5c6;
+    --brand-surface-2: #ccc9b9;
+    --brand-fg-secondary: #4a4a44;
+    --brand-fg-tertiary: #7a7a70;
+    --brand-border: rgba(28, 28, 28, 0.14);
+    --brand-border-strong: rgba(28, 28, 28, 0.28);
+    --nav-h: 72px;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+    --radius: 4px;
+    --radius-lg: 8px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    background: var(--brand-bg);
+  }
+
+  body {
+    overflow-x: hidden;
+    background: var(--brand-bg);
+    color: var(--brand-fg);
+    font-family: 'Barlow', system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Skip link */
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 1rem;
+    z-index: 10000;
+    background: var(--brand-accent);
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.875rem;
+    transition: top 0.2s;
+    text-decoration: none;
+  }
+  .skip-link:focus { top: 1rem; }
+
+  /* ─── NAV ─── */
+  #nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    padding: 0 2rem;
+    background: transparent;
+    transition: background 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out);
+  }
+  #nav.scrolled {
+    background: rgba(227, 225, 212, 0.97);
+    box-shadow: 0 1px 0 var(--brand-border), 0 4px 24px rgba(28,28,28,0.06);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  #nav .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+  #nav .logo-wrap {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  #nav .logo-wrap img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+  #nav .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+  }
+  #nav .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.4rem 0.85rem;
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--brand-fg);
+    text-decoration: none;
+    border-radius: var(--radius);
+    letter-spacing: 0.02em;
+    transition: background 0.2s, color 0.2s;
+  }
+  #nav .nav-links a:hover { background: var(--brand-surface); color: var(--brand-accent); }
+  #nav .nav-links a.active { color: var(--brand-accent); font-weight: 600; }
+  #nav .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.25rem;
+    background: var(--brand-accent);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius);
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+    min-height: 40px;
+  }
+  #nav .nav-cta:hover { background: var(--brand-accent-hover); transform: translateY(-1px); }
+  #nav .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+  }
+  #nav .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--brand-fg);
+    border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  #nav .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  #nav .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+  #nav .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-mobile-panel {
+    display: none;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    z-index: 999;
+    background: rgba(227, 225, 212, 0.99);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--brand-border);
+    padding: 1.5rem 2rem 2rem;
+    transform: translateY(-8px);
+    opacity: 0;
+    transition: transform 0.3s var(--ease-out), opacity 0.3s;
+    pointer-events: none;
+  }
+  .nav-mobile-panel.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .nav-mobile-panel ul { list-style: none; display: flex; flex-direction: column; gap: 0.25rem; }
+  .nav-mobile-panel a {
+    display: block;
+    padding: 0.6rem 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--brand-fg);
+    text-decoration: none;
+    border-bottom: 1px solid var(--brand-border);
+    transition: color 0.2s;
+  }
+  .nav-mobile-panel a:hover { color: var(--brand-accent); }
+  .nav-mobile-panel .mob-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1.25rem;
+    width: 100%;
+    padding: 0.75rem 1.5rem;
+    background: var(--brand-accent);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius);
+    min-height: 44px;
+  }
+
+  /* ─── HERO ─── */
+  #epc-hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 5rem;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('assets/epc-hero-pipeline.jpg');
+    background-size: cover;
+    background-position: center 30%;
+    z-index: 0;
+    transform: scale(1.04);
+    animation: hero-bg-settle 1.8s var(--ease-out) forwards;
+  }
+  @keyframes hero-bg-settle { from { transform: scale(1.04); } to { transform: scale(1); } }
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+      to bottom,
+      rgba(28,28,28,0.22) 0%,
+      rgba(28,28,28,0.35) 40%,
+      rgba(28,28,28,0.78) 100%
+    );
+  }
+  .hero-grain {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+  }
+  .hero-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    padding-top: calc(var(--nav-h) + 4rem);
+  }
+  .hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand-accent);
+    background: rgba(205, 62, 45, 0.12);
+    border: 1px solid rgba(205, 62, 45, 0.3);
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fade-up 0.7s 0.2s var(--ease-out) forwards;
+  }
+  .hero-kicker::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--brand-accent);
+    flex-shrink: 0;
+    animation: pulse-dot 2.4s -0.6s ease-in-out infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+  }
+  .hero-h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: #f0ede4;
+    text-shadow: 0 2px 4px rgba(5,5,10,0.6), 0 8px 32px rgba(5,5,10,0.5);
+    max-width: 44ch;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: fade-up 0.8s 0.35s var(--ease-out) forwards;
+    margin-bottom: 1.5rem;
+  }
+  .hero-h1 em {
+    font-style: italic;
+    color: #ffd9d5;
+  }
+  .hero-divider {
+    width: 56px;
+    height: 3px;
+    background: var(--brand-accent);
+    border-radius: 2px;
+    margin-bottom: 1.75rem;
+    opacity: 0;
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: scale-in 0.6s 0.55s var(--ease-out) forwards;
+  }
+  @keyframes scale-in { to { opacity: 1; transform: scaleX(1); } }
+  .hero-lede {
+    max-width: 60ch;
+    font-size: clamp(1rem, 1.8vw, 1.15rem);
+    font-weight: 400;
+    color: rgba(240, 237, 228, 0.88);
+    text-shadow: 0 1px 3px rgba(5,5,10,0.5);
+    line-height: 1.7;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fade-up 0.8s 0.55s var(--ease-out) forwards;
+    margin-bottom: 2.25rem;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fade-up 0.7s 0.75s var(--ease-out) forwards;
+  }
+  .hero-meta-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(240, 237, 228, 0.8);
+    background: rgba(240, 237, 228, 0.08);
+    border: 1px solid rgba(240, 237, 228, 0.2);
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+  }
+  .hero-meta-chip svg { flex-shrink: 0; }
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.875rem;
+    margin-top: 2rem;
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fade-up 0.7s 0.9s var(--ease-out) forwards;
+  }
+  @keyframes fade-up { to { opacity: 1; transform: translateY(0); } }
+
+  /* ─── BUTTONS ─── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.75rem;
+    background: var(--brand-accent);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    min-height: 48px;
+    text-shadow: none;
+  }
+  .btn-primary:hover { background: var(--brand-accent-hover); transform: translateY(-2px); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.75rem;
+    background: transparent;
+    color: rgba(240, 237, 228, 0.9);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius);
+    border: 1px solid rgba(240, 237, 228, 0.3);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    min-height: 48px;
+  }
+  .btn-ghost:hover { background: rgba(240, 237, 228, 0.1); border-color: rgba(240, 237, 228, 0.5); }
+
+  /* ─── MARQUEE ─── */
+  #marquee-band {
+    background: var(--brand-fg);
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+    height: 48px;
+    display: flex;
+    align-items: center;
+  }
+  .marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    animation: marquee-scroll 38s linear infinite;
+    white-space: nowrap;
+  }
+  @keyframes marquee-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: rgba(227, 225, 212, 0.65);
+  }
+  .marquee-item .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--brand-accent);
+    flex-shrink: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+  }
+
+  /* ─── SECTIONS COMMON ─── */
+  .section-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  .section-kicker {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--brand-accent);
+    margin-bottom: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .section-kicker::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 2px;
+    background: var(--brand-accent);
+    border-radius: 1px;
+  }
+  .section-h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.9rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    color: var(--brand-fg);
+    margin-bottom: 1rem;
+  }
+  .section-lede {
+    font-size: clamp(1rem, 1.6vw, 1.1rem);
+    color: var(--brand-fg-secondary);
+    max-width: 68ch;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.08s; }
+  .reveal-delay-2 { transition-delay: 0.16s; }
+  .reveal-delay-3 { transition-delay: 0.24s; }
+  .reveal-delay-4 { transition-delay: 0.32s; }
+
+  /* ─── PAIN POINTS ─── */
+  #epc-pain-points {
+    padding: 6rem 0;
+    background: var(--brand-surface);
+    position: relative;
+    overflow: hidden;
+  }
+  #epc-pain-points::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--brand-border);
+  }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .pain-card {
+    background: var(--brand-bg);
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s var(--ease-out);
+  }
+  .pain-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 0;
+    background: var(--brand-accent);
+    border-radius: 0 0 2px 2px;
+    transition: height 0.35s var(--ease-out);
+  }
+  .pain-card:hover { border-color: var(--brand-border-strong); box-shadow: 0 4px 24px rgba(28,28,28,0.08); transform: translateY(-3px); }
+  .pain-card:hover::before { height: 100%; }
+  .pain-card-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 500;
+    color: var(--brand-accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+  .pain-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--brand-fg);
+    letter-spacing: 0.01em;
+    margin-bottom: 0.6rem;
+    line-height: 1.2;
+  }
+  .pain-card-text {
+    font-size: 0.9rem;
+    color: var(--brand-fg-secondary);
+    line-height: 1.6;
+  }
+
+  /* ─── SERVICE FIT ─── */
+  #epc-service-fit {
+    padding: 6rem 0;
+    background: var(--brand-bg);
+    position: relative;
+  }
+  .service-intro {
+    max-width: 70ch;
+    margin-bottom: 1rem;
+  }
+  .service-intro-body {
+    font-size: clamp(1rem, 1.5vw, 1.08rem);
+    color: var(--brand-fg-secondary);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+    max-width: 68ch;
+  }
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.25rem;
+    margin-top: 3rem;
+  }
+  .service-card {
+    background: var(--brand-surface);
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: box-shadow 0.25s, transform 0.25s var(--ease-out), border-color 0.25s;
+    position: relative;
+  }
+  .service-card:hover { box-shadow: 0 6px 32px rgba(28,28,28,0.09); transform: translateY(-3px); border-color: var(--brand-border-strong); }
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--brand-accent-muted);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .service-icon svg { color: var(--brand-accent); }
+  .service-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--brand-fg);
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+  }
+  .service-card-text {
+    font-size: 0.9rem;
+    color: var(--brand-fg-secondary);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  /* ─── PROOF ─── */
+  #epc-proof {
+    padding: 6rem 0;
+    background: var(--brand-fg);
+    position: relative;
+    overflow: hidden;
+  }
+  #epc-proof::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 80% 50%, rgba(205,62,45,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  #epc-proof .section-kicker { color: var(--brand-accent); }
+  #epc-proof .section-kicker::before { background: var(--brand-accent); }
+  #epc-proof .section-h2 { color: #f0ede4; }
+  .proof-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .proof-image-col {
+    position: relative;
+  }
+  .proof-img-wrap {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 4/3;
+  }
+  .proof-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(20%) contrast(1.05);
+  }
+  .proof-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(205,62,45,0.15) 0%, transparent 60%);
+    border-radius: var(--radius-lg);
+  }
+  .proof-stat-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(227,225,212,0.08);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 1.5rem;
+  }
+  .proof-stat {
+    background: rgba(227,225,212,0.04);
+    padding: 1.25rem 1.5rem;
+    border: 1px solid rgba(227,225,212,0.08);
+  }
+  .proof-stat-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.25rem;
+    font-weight: 800;
+    color: var(--brand-accent);
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .proof-stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(227,225,212,0.5);
+  }
+  .proof-copy-col {}
+  .proof-body {
+    font-size: 0.975rem;
+    color: rgba(227,225,212,0.75);
+    line-height: 1.75;
+  }
+  .proof-body p { margin-bottom: 1.1rem; }
+  .proof-body p:last-child { margin-bottom: 0; }
+  .proof-pull {
+    background: rgba(205,62,45,0.1);
+    border-left: 3px solid var(--brand-accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.25rem 1.5rem;
+    margin: 1.75rem 0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-style: italic;
+    color: #f0ede4;
+    line-height: 1.3;
+  }
+
+  /* ─── CTA BAND ─── */
+  #epc-cta-band {
+    padding: 6rem 0;
+    background: var(--brand-surface-2);
+    position: relative;
+    overflow: hidden;
+  }
+  #epc-cta-band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 50% 80% at 50% 50%, rgba(205,62,45,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-band-inner {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .cta-band-inner .section-kicker { justify-content: center; }
+  .cta-band-inner .section-h2 { text-align: center; }
+  .cta-body {
+    font-size: clamp(1rem, 1.5vw, 1.08rem);
+    color: var(--brand-fg-secondary);
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    text-align: left;
+  }
+  .cta-band-btns {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .btn-primary-dark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.9rem 2rem;
+    background: var(--brand-accent);
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--radius);
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    min-height: 52px;
+    text-shadow: none;
+  }
+  .btn-primary-dark:hover { background: var(--brand-accent-hover); transform: translateY(-2px); }
+
+  /* ─── CONTACT SECTION ─── */
+  #contact {
+    padding: 6rem 0;
+    background: var(--brand-bg);
+    border-top: 1px solid var(--brand-border);
+  }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .contact-info-col {}
+  .contact-info-col .section-h2 { margin-bottom: 0.75rem; }
+  .contact-info-body {
+    font-size: 1rem;
+    color: var(--brand-fg-secondary);
+    line-height: 1.65;
+    margin-bottom: 2rem;
+  }
+  .contact-detail-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .contact-detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+  .contact-detail-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--brand-accent-muted);
+    border-radius: var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .contact-detail-icon svg { color: var(--brand-accent); }
+  .contact-detail-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brand-fg-tertiary);
+    margin-bottom: 0.2rem;
+  }
+  .contact-detail-value {
+    font-size: 0.9rem;
+    color: var(--brand-fg);
+    font-weight: 500;
+  }
+  .contact-detail-value a {
+    color: var(--brand-fg);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-detail-value a:hover { color: var(--brand-accent); }
+  .contact-social-row {
+    display: flex;
+    gap: 0.625rem;
+    margin-top: 1.75rem;
+  }
+  .social-btn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--brand-border-strong);
+    border-radius: var(--radius);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-fg-secondary);
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .social-btn:hover { background: var(--brand-accent); border-color: var(--brand-accent); color: #fff; }
+  .contact-form-col {}
+  .contact-form {
+    background: var(--brand-surface);
+    border: 1px solid var(--brand-border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem;
+  }
+  .form-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--brand-fg);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.01em;
+  }
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .form-field.full { grid-column: 1 / -1; }
+  .form-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--brand-fg-tertiary);
+  }
+  .form-input, .form-textarea {
+    padding: 0.7rem 0.9rem;
+    background: var(--brand-bg);
+    border: 1px solid var(--brand-border-strong);
+    border-radius: var(--radius);
+    font-family: 'Barlow', sans-serif;
+    font-size: 0.95rem;
+    color: var(--brand-fg);
+    width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    min-height: 44px;
+  }
+  .form-input:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--brand-accent);
+    box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
+  }
+  .form-input::placeholder, .form-textarea::placeholder {
+    color: var(--brand-fg-tertiary);
+    opacity: 0.7;
+  }
+  .form-textarea {
+    min-height: 120px;
+    resize: vertical;
+  }
+  .form-submit {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  .form-feedback {
+    display: none;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-top: 0.75rem;
+  }
+  .form-feedback.success { display: block; background: rgba(34,139,60,0.1); color: #186830; border: 1px solid rgba(34,139,60,0.25); }
+  .form-feedback.error { display: block; background: rgba(205,62,45,0.08); color: var(--brand-accent-hover); border: 1px solid rgba(205,62,45,0.25); }
+
+  /* ─── FOOTER ─── */
+  #footer {
+    background: var(--brand-fg);
+    padding: 4rem 0 2rem;
+    position: relative;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(227,225,212,0.1);
+  }
+  .footer-brand {}
+  .footer-logo-wrap {
+    height: 40px;
+    margin-bottom: 1rem;
+  }
+  .footer-logo-wrap img {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.85;
+    filter: brightness(1.4);
+  }
+  .footer-tagline {
+    font-size: 0.88rem;
+    color: rgba(227,225,212,0.55);
+    line-height: 1.6;
+    max-width: 34ch;
+    margin-bottom: 1.25rem;
+  }
+  .footer-col-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(227,225,212,0.45);
+    margin-bottom: 1rem;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-links a {
+    font-size: 0.875rem;
+    color: rgba(227,225,212,0.6);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--brand-accent); }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    padding-top: 2rem;
+  }
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(227,225,212,0.35);
+  }
+  .footer-legal {
+    display: flex;
+    gap: 1.5rem;
+  }
+  .footer-legal a {
+    font-size: 0.8rem;
+    color: rgba(227,225,212,0.35);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-legal a:hover { color: rgba(227,225,212,0.65); }
+
+  /* ─── DIVIDER SVG ─── */
+  .section-svg-divider {
+    display: block;
+    width: 100%;
+    line-height: 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 960px) {
+    .proof-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .proof-image-col { order: 2; }
+    .proof-copy-col { order: 1; }
+    .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 720px) {
+    #nav .nav-links, #nav .nav-cta { display: none; }
+    #nav .nav-hamburger { display: flex; }
+    .nav-mobile-panel { display: block; }
+    .pain-grid { grid-template-columns: 1fr; }
+    .service-grid { grid-template-columns: 1fr; }
+    .form-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    #epc-hero { min-height: 90vh; padding-bottom: 3.5rem; }
+    .hero-cta-row { flex-direction: column; }
+    .hero-cta-row .btn-primary, .hero-cta-row .btn-ghost { width: 100%; }
+    .proof-stat-strip { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) {
+    .section-container { padding: 0 1.25rem; }
+    .contact-form { padding: 1.5rem; }
+    .cta-body { text-align: center; }
+  }
+  @media (pointer: coarse) {
+    .btn-primary, .btn-primary-dark, .btn-ghost, .nav-cta { min-height: 48px; }
+  }
+
+  /* ─── REDUCED MOTION ─── */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-bg, .hero-kicker, .hero-h1, .hero-divider, .hero-lede, .hero-meta, .hero-cta-row {
+      animation: none; opacity: 1; transform: none;
+    }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+    .marquee-track { animation: none; }
+    .hero-kicker::before { animation: none; }
+  }
+
+  /* ─── FOCUS ─── */
+  :focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 3px;
+    border-radius: var(--radius);
+  }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- NAV -->
+<nav id="nav" aria-label="Site navigation">
+  <div class="nav-inner">
+    <a href="/" class="logo-wrap" aria-label="GlobalSDO home">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-3.png" alt="GlobalSDO" width="auto" height="44">
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="why-globalsdo.html">Why Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="industries-automotive-auto-components.html">Automotive</a></li>
+      <li><a href="industries-specialty-fine-chemicals.html">Chemicals</a></li>
+      <li><a href="industries-api-pharma-intermediates.html">API & Pharma</a></li>
+      <li><a href="industries-engineering-equipment.html">Engineering</a></li>
+      <li><a href="industries-epc-industrial-manufacturing.html" aria-current="page">EPC & Manufacturing</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Book a Call</a>
+    <button class="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-panel">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="nav-mobile-panel" id="mobile-panel" role="dialog" aria-label="Mobile navigation">
+  <ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="#epc-service-fit">Services</a></li>
+    <li><a href="#epc-proof">Proof</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="mob-cta">Book a Free Strategy Call</a>
+</div>
+
+<main id="main" tabindex="-1">
+
+  <!-- HERO -->
+  <section id="epc-hero" aria-labelledby="hero-h1">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
+    <div class="hero-content section-container">
+      <div class="hero-kicker" aria-hidden="true">EPC &amp; Industrial Manufacturing</div>
+      <h1 class="hero-h1" id="hero-h1">EPC Companies and Industrial Manufacturers: Your Next International Project Shouldn't Depend on <em>Who Calls You First</em></h1>
+      <div class="hero-divider" aria-hidden="true"></div>
+      <p class="hero-lede">Most EPC companies win international work the same way: a referral, a trade show contact, a relationship that took years. That produces deals, but unpredictably. You cannot forecast on it, staff around it, or scale from it. GlobalSDO is the outsourced SDR team built specifically for industrial exporters who need a structured, repeatable pipeline of booked meetings with real international buyers.</p>
+      <div class="hero-meta" aria-hidden="true">
+        <span class="hero-meta-chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.82 19.79 19.79 0 01.92 4.18 2 2 0 012.92 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
+          Engineering-Fluent SDR Team
+        </span>
+        <span class="hero-meta-chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          Dedicated Pod Model
+        </span>
+        <span class="hero-meta-chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path></svg>
+          International Export Markets
+        </span>
+        <span class="hero-meta-chip">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          140+ Businesses Supported
+        </span>
+      </div>
+      <div class="hero-cta-row">
+        <a href="#contact" class="btn-primary">Book a Free Pipeline Strategy Call</a>
+        <a href="#epc-service-fit" class="btn-ghost">See How It Works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div id="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item"><span class="dot"></span>EPC Contractors</span>
+      <span class="marquee-item"><span class="dot"></span>Process Plant Manufacturers</span>
+      <span class="marquee-item"><span class="dot"></span>Industrial Equipment Exporters</span>
+      <span class="marquee-item"><span class="dot"></span>CAPEX Project Outreach</span>
+      <span class="marquee-item"><span class="dot"></span>Procurement Decision-Makers</span>
+      <span class="marquee-item"><span class="dot"></span>Plant Operations Directors</span>
+      <span class="marquee-item"><span class="dot"></span>Project Engineering Leads</span>
+      <span class="marquee-item"><span class="dot"></span>Vendor Qualification</span>
+      <span class="marquee-item"><span class="dot"></span>Multi-Stakeholder Outreach</span>
+      <span class="marquee-item"><span class="dot"></span>GCC / US / Europe / SEA</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="marquee-item"><span class="dot"></span>EPC Contractors</span>
+      <span class="marquee-item"><span class="dot"></span>Process Plant Manufacturers</span>
+      <span class="marquee-item"><span class="dot"></span>Industrial Equipment Exporters</span>
+      <span class="marquee-item"><span class="dot"></span>CAPEX Project Outreach</span>
+      <span class="marquee-item"><span class="dot"></span>Procurement Decision-Makers</span>
+      <span class="marquee-item"><span class="dot"></span>Plant Operations Directors</span>
+      <span class="marquee-item"><span class="dot"></span>Project Engineering Leads</span>
+      <span class="marquee-item"><span class="dot"></span>Vendor Qualification</span>
+      <span class="marquee-item"><span class="dot"></span>Multi-Stakeholder Outreach</span>
+      <span class="marquee-item"><span class="dot"></span>GCC / US / Europe / SEA</span>
+    </div>
+  </div>
+
+  <!-- PAIN POINTS -->
+  <section id="epc-pain-points" aria-labelledby="pain-h2">
+    <div class="section-container">
+      <div class="reveal">
+        <div class="section-kicker">The Pipeline Problem</div>
+        <h2 class="section-h2" id="pain-h2">The Pipeline Problem EPC Companies and Industrial Manufacturers Know Too Well</h2>
+        <p class="section-lede">Referral dependence is not a sales strategy. It is a waiting strategy. And it creates a specific set of operational problems that compound over time.</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain-card reveal reveal-delay-1">
+          <div class="pain-card-num">01</div>
+          <h3 class="pain-card-title">No predictable pipeline</h3>
+          <p class="pain-card-text">When all your deals come through referrals and inbound inquiries, there is no pipeline — there is only a queue you cannot control. You cannot see what is coming in 90 days, which makes resource planning and project staffing a guessing exercise.</p>
+        </div>
+        <div class="pain-card reveal reveal-delay-2">
+          <div class="pain-card-num">02</div>
+          <h3 class="pain-card-title">No structured outbound approach</h3>
+          <p class="pain-card-text">Most EPC and industrial manufacturing companies have never built a systematic outbound sales motion for international markets. There is no ICP definition, no account list, no cadence, and no ownership of follow-up. Deals that could have been pursued are never contacted.</p>
+        </div>
+        <div class="pain-card reveal reveal-delay-3">
+          <div class="pain-card-num">03</div>
+          <h3 class="pain-card-title">Poor visibility in international markets</h3>
+          <p class="pain-card-text">Buyers in the US, GCC, Europe, and Southeast Asia are not searching for you. If your outreach is passive, you are invisible to procurement teams and project owners actively evaluating vendors for upcoming CAPEX projects.</p>
+        </div>
+        <div class="pain-card reveal reveal-delay-1">
+          <div class="pain-card-num">04</div>
+          <h3 class="pain-card-title">Long CAPEX-driven buying cycles with multiple stakeholders</h3>
+          <p class="pain-card-text">EPC and industrial procurement decisions involve plant operations, project engineering, procurement, and sometimes quality or compliance teams. Single-threaded outreach stalls when one contact goes quiet. Without multi-threading across the buying committee, deals that should close simply expire.</p>
+        </div>
+        <div class="pain-card reveal reveal-delay-2">
+          <div class="pain-card-num">05</div>
+          <h3 class="pain-card-title">RFQ and vendor-qualification gatekeeping</h3>
+          <p class="pain-card-text">Getting onto a vendor shortlist in a new geography requires more than an email. Buyers have qualification criteria, compliance requirements, and documentation expectations. Outreach that does not speak to those realities gets filtered out before the conversation starts.</p>
+        </div>
+        <div class="pain-card reveal reveal-delay-3">
+          <div class="pain-card-num">06</div>
+          <h3 class="pain-card-title">Unqualified meetings that waste engineering and sales time</h3>
+          <p class="pain-card-text">Price-shopping inquiries, non-decision-makers, and buyers with no active project in scope all consume time your technical team cannot recover. The handoff from SDR to your team should only happen when a meeting is genuinely qualified.</p>
+        </div>
+        <div class="pain-card reveal reveal-delay-1">
+          <div class="pain-card-num">07</div>
+          <h3 class="pain-card-title">Difficulty identifying real decision-makers at project owners and plants</h3>
+          <p class="pain-card-text">Plant-level and project-level decision-makers are not always findable through standard databases. Outdated contact data, inconsistent company structures across regions, and generic job titles all make it hard to reach the people who actually control vendor selection.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE FIT -->
+  <section id="epc-service-fit" aria-labelledby="service-h2">
+    <div class="section-container">
+      <div class="reveal">
+        <div class="section-kicker">How We Work</div>
+        <h2 class="section-h2" id="service-h2">How GlobalSDO Builds a Structured Export Pipeline for EPC and Industrial Sellers</h2>
+        <div class="service-intro-body">
+          <p>Every engagement starts with a precise ICP definition — the specific company profiles, project types, geographies, and buyer roles that match your scope and deal size. We do not send outreach to a broad list and wait. We define the accounts worth pursuing before a single message goes out.</p>
+          <p style="margin-top:0.75rem;">From there, the work is operational and specific:</p>
+        </div>
+      </div>
+      <div class="service-grid">
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 00-3-3.87"></path><path d="M16 3.13a4 4 0 010 7.75"></path></svg>
+          </div>
+          <h3 class="service-card-title">Verified account research and list building</h3>
+          <p class="service-card-text">We build verified account lists targeting plant operations directors, procurement leads, project engineering managers, and CAPEX decision-makers at the project owners, EPCs, and industrial manufacturers that match your ICP. Contact data is verified before it is used.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          </div>
+          <h3 class="service-card-title">Multi-stakeholder, committee-level outreach</h3>
+          <p class="service-card-text">EPC and industrial deals do not close through a single contact. We map the buying committee — procurement, engineering, quality, plant ops — and run multi-threaded outreach across those roles simultaneously. When one contact goes quiet, the engagement does not stall.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          </div>
+          <h3 class="service-card-title">Engineering-fluent messaging</h3>
+          <p class="service-card-text">Our SDR team writes and delivers outreach in the language of industrial procurement: RFQ timelines, vendor qualification requirements, compliance documentation, project scope, and CAPEX approval stages. Buyers recognize the difference between a generic pitch and a message that understands their procurement context.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path></svg>
+          </div>
+          <h3 class="service-card-title">Omnichannel outbound execution</h3>
+          <p class="service-card-text">We run cadences across calling, email, LinkedIn, and WhatsApp, with time-zone-aware scheduling for buyers in the US, Canada, Europe, GCC, Southeast Asia, and Africa. Cross-border email deliverability management and response-rate tracking are built into every campaign.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+          </div>
+          <h3 class="service-card-title">Qualified meeting handoff with full reporting</h3>
+          <p class="service-card-text">Your team receives meetings qualified against defined criteria: the right company profile, the right stakeholder role, and an active or near-term project in scope. Every engagement is tracked and reported so you can see exactly which accounts are engaged, at what stage, and through which channel.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3 class="service-card-title">Dedicated pod model with no account dilution</h3>
+          <p class="service-card-text">A dedicated strategist, SDR team, and data and ops support are assigned to your account only. Your outreach is not competing for attention against twelve other clients running through the same team. Onboarding, ramp, and ongoing execution are all handled within the pod.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section id="epc-proof" aria-labelledby="proof-h2">
+    <div class="section-container">
+      <div class="proof-layout">
+        <div class="proof-copy-col reveal">
+          <div class="section-kicker">Case Study</div>
+          <h2 class="section-h2" id="proof-h2">From Referral-Dependent to Pipeline-Visible: An EPC Company Case Study</h2>
+          <div class="proof-pull">"For the first time, the client had an active outbound motion running in parallel with their existing referral channel."</div>
+          <div class="proof-body">
+            <p>One EPC company came to GlobalSDO with a sales motion that was entirely reactive. Every project in their pipeline had arrived through an existing relationship or a warm introduction. There was no outbound activity, no account list, no defined ICP, and no process for reaching project owners or procurement teams in target export markets.</p>
+            <p>GlobalSDO's work began with ICP definition: identifying the specific project types, geographies, and buyer roles that matched the client's technical scope and project size. From that foundation, we built a verified account list targeting procurement leads and project engineering managers at relevant project owners in priority markets.</p>
+            <p>Outreach was structured as a multi-threaded cadence covering procurement, plant operations, and engineering stakeholders within each target account — using messaging framed around vendor qualification, project timelines, and compliance context, not generic sales language.</p>
+            <p>The result was structured pipeline visibility: defined stages, tracked account engagement, and a consistent flow of qualified meetings with buyers who had active or near-term project requirements. The pipeline moved from opaque and referral-gated to a format the sales team could forecast from and act on.</p>
+          </div>
+        </div>
+        <div class="proof-image-col reveal reveal-delay-2">
+          <div class="proof-img-wrap">
+            <img src="assets/epc-proof-pipeline.jpg" alt="Pipeline visibility dashboard on monitor in industrial office showing structured account engagement stages" loading="lazy" width="760" height="570">
+            <div class="proof-img-overlay" aria-hidden="true"></div>
+          </div>
+          <div class="proof-stat-strip">
+            <div class="proof-stat">
+              <div class="proof-stat-value">140+</div>
+              <div class="proof-stat-label">Businesses Supported</div>
+            </div>
+            <div class="proof-stat">
+              <div class="proof-stat-value">100+</div>
+              <div class="proof-stat-label">Engineers &amp; Specialists</div>
+            </div>
+            <div class="proof-stat">
+              <div class="proof-stat-value">6+</div>
+              <div class="proof-stat-label">Target Export Regions</div>
+            </div>
+            <div class="proof-stat">
+              <div class="proof-stat-value">0</div>
+              <div class="proof-stat-label">Shared Pods per Client</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section id="epc-cta-band" aria-labelledby="cta-h2">
+    <div class="section-container">
+      <div class="cta-band-inner reveal">
+        <div class="section-kicker">Get Started</div>
+        <h2 class="section-h2" id="cta-h2">Map Your Export Pipeline Before the Next RFQ Cycle Passes You By</h2>
+        <div class="cta-body">
+          <p>EPC and industrial procurement timelines are long. Vendor lists for active projects are often finalized months before an RFQ is issued. If your outreach starts when the RFQ appears, you are already late.</p>
+          <p style="margin-top:0.85rem;">A pipeline strategy call with GlobalSDO covers your current ICP definition, the target geographies and buyer roles most relevant to your project scope, and the outbound execution gaps that are keeping qualified meetings from reaching your sales team. We work specifically with EPC companies and industrial manufacturers targeting international buyers — so the conversation starts at the right technical level from the first call.</p>
+        </div>
+        <div class="cta-band-btns">
+          <a href="#contact" class="btn-primary-dark">
+            Book a Free Pipeline Strategy Call
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-h2">
+    <div class="section-container">
+      <div class="contact-layout">
+        <div class="contact-info-col reveal">
+          <div class="section-kicker">Contact</div>
+          <h2 class="section-h2" id="contact-h2">Start with a Pipeline Strategy Call</h2>
+          <p class="contact-info-body">Tell us about your target markets, project scope, and current outreach gaps. We will map a structured pipeline approach tailored to your export goals — no generic playbook, no shared team.</p>
+          <ul class="contact-detail-list" role="list">
+            <li class="contact-detail-item">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </div>
+              <div>
+                <div class="contact-detail-label">Email</div>
+                <div class="contact-detail-value"><a href="mailto:hello@motm.tech">hello@motm.tech</a></div>
+              </div>
+            </li>
+            <li class="contact-detail-item">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.82 19.79 19.79 0 01.92 4.18 2 2 0 012.92 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path></svg>
+              </div>
+              <div>
+                <div class="contact-detail-label">Phone</div>
+                <div class="contact-detail-value"><a href="tel:+918885831688">+91 8885831688</a></div>
+              </div>
+            </li>
+            <li class="contact-detail-item">
+              <div class="contact-detail-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <div>
+                <div class="contact-detail-label">Address</div>
+                <div class="contact-detail-value">Beside Mahindra Showroom, First Floor, Reality Warehousing Pvt Ltd, Gat No.-1337/1, Pune-Nagar Road, Wagholi, Pune-412207</div>
+              </div>
+            </li>
+          </ul>
+          <div class="contact-social-row">
+            <a href="https://www.facebook.com/motmtechnologies?mibextid=ZbWKwL" class="social-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg>
+            </a>
+            <a href="https://in.linkedin.com/company/mot-marketings" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="http://13.126.115.53" class="social-btn" aria-label="Website" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path></svg>
+            </a>
+          </div>
+        </div>
+        <div class="contact-form-col reveal reveal-delay-2">
+          <div class="contact-form">
+            <div class="form-title">Book a Free Pipeline Strategy Call</div>
+            <form id="contact-form" novalidate>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label class="form-label" for="cf-name">Name</label>
+                  <input class="form-input" type="text" id="cf-name" name="name" placeholder="Your name" required autocomplete="name">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cf-email">Email</label>
+                  <input class="form-input" type="email" id="cf-email" name="email" placeholder="you@company.com" required autocomplete="email">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cf-phone">Phone</label>
+                  <input class="form-input" type="tel" id="cf-phone" name="phone" placeholder="+1 000 000 0000" autocomplete="tel">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="cf-company">Company</label>
+                  <input class="form-input" type="text" id="cf-company" name="company" placeholder="Company name" autocomplete="organization">
+                </div>
+                <div class="form-field full">
+                  <label class="form-label" for="cf-message">Message</label>
+                  <textarea class="form-textarea" id="cf-message" name="message" placeholder="Tell us about your export markets, project scope, and current outreach challenges..."></textarea>
+                </div>
+              </div>
+              <button type="submit" class="btn-primary-dark form-submit">
+                Send Message
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+              <div class="form-feedback" id="form-feedback" role="alert" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="footer" aria-label="Site footer">
+  <div class="section-container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo-wrap">
+          <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-3.png" alt="GlobalSDO" width="auto" height="40" loading="lazy">
+        </div>
+        <p class="footer-tagline">Booked Meetings with Real International Buyers. Built for Industrial Exporters.</p>
+        <div class="contact-social-row">
+          <a href="https://www.facebook.com/motmtechnologies?mibextid=ZbWKwL" class="social-btn" aria-label="Facebook" target="_blank" rel="noopener noreferrer" style="border-color:rgba(227,225,212,0.15);color:rgba(227,225,212,0.5);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg>
+          </a>
+          <a href="https://in.linkedin.com/company/mot-marketings" class="social-btn" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" style="border-color:rgba(227,225,212,0.15);color:rgba(227,225,212,0.5);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+          </a>
+          <a href="http://13.126.115.53" class="social-btn" aria-label="Website" target="_blank" rel="noopener noreferrer" style="border-color:rgba(227,225,212,0.15);color:rgba(227,225,212,0.5);">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"></path></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#epc-service-fit">Verified Account Research</a></li>
+          <li><a href="#epc-service-fit">Multi-Stakeholder Outreach</a></li>
+          <li><a href="#epc-service-fit">Engineering-Fluent Messaging</a></li>
+          <li><a href="#epc-service-fit">Omnichannel Execution</a></li>
+          <li><a href="#epc-service-fit">Dedicated Pod Model</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="#epc-proof">Case Studies</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="mailto:hello@motm.tech">hello@motm.tech</a></li>
+          <li><a href="tel:+918885831688">+91 8885831688</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 GlobalSDO. All rights reserved.</p>
+      <nav class="footer-legal" aria-label="Legal links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const PROJECT_ID = "globalsdo-3";
+
+  // ─── NAV SCROLL ───
+  const nav = document.getElementById('nav');
+  function updateNav() {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // ─── MOBILE NAV ───
+  const hamburger = document.querySelector('.nav-hamburger');
+  const mobilePanel = document.getElementById('mobile-panel');
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('open');
+    mobilePanel.classList.toggle('open', open);
+    hamburger.setAttribute('aria-expanded', open);
+  });
+  mobilePanel.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobilePanel.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // ─── SCROLL REVEAL ───
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ─── CONTACT FORM ───
+  const form = document.getElementById('contact-form');
+  const feedback = document.getElementById('form-feedback');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    feedback.className = 'form-feedback';
+    feedback.textContent = '';
+
+    const data = {
+      projectId: PROJECT_ID,
+      name: form.cf_name ? form['cf-name'].value.trim() : document.getElementById('cf-name').value.trim(),
+      email: document.getElementById('cf-email').value.trim(),
+      phone: document.getElementById('cf-phone').value.trim(),
+      company: document.getElementById('cf-company').value.trim(),
+      message: document.getElementById('cf-message').value.trim()
+    };
+
+    try {
+      const res = await fetch('https://studio.b2botix.ai/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        feedback.className = 'form-feedback success';
+        feedback.textContent = "Thank you — we'll be in touch within one business day to schedule your pipeline strategy call.";
+        form.reset();
+      } else {
+        let errMsg = 'Something went wrong. Please try again or email us directly.';
+        try {
+          const body = await res.json();
+          if (body && body.error) errMsg = body.error;
+        } catch (_) {}
+        feedback.className = 'form-feedback error';
+        feedback.textContent = errMsg;
+      }
+    } catch (_) {
+      feedback.className = 'form-feedback error';
+      feedback.textContent = 'Unable to send — please email hello@motm.tech directly.';
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = 'Send Message <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>';
+    }
+  });
+
+  // ─── SMOOTH ANCHOR SCROLL ───
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 72;
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+</body>
+</html>

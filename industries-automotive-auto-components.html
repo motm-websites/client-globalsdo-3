@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDR for Automotive OEMs & Auto-Component Exporters — Tier 1 / Tier 2 Supplier Outreach | GlobalSDO</title>
+<meta name="description" content="GlobalSDO runs outsourced SDR for automotive OEMs and auto-component exporters — IATF 16949-aware outreach, PPAP/APQP language, and multi-threaded engagement across procurement, engineering, and quality stakeholders at Tier 1 and Tier 2 OEM accounts.">
+<meta property="og:title" content="SDR for Automotive OEMs & Auto-Component Exporters | GlobalSDO">
+<meta property="og:description" content="Outsourced SDR programs for automotive and auto-component exporters. IATF 16949-aware, PPAP/APQP-fluent outreach to OEM procurement, engineering, and quality stakeholders.">
+<meta property="og:image" content="assets/hero-automotive-oem.jpg">
+<!-- DEPLOY STEP: replace og:url with live absolute URL -->
+<meta property="og:url" content="">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#e3e1d4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23cd3e2d'/><rect x='8' y='10' width='16' height='2.5' rx='1' fill='%23e3e1d4'/><rect x='8' y='15' width='11' height='2.5' rx='1' fill='%23e3e1d4'/><rect x='8' y='20' width='13' height='2.5' rx='1' fill='%23e3e1d4'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Barlow+Condensed:wght@600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   TOKENS
+   ============================================================ */
+:root {
+  --brand-bg: #e3e1d4;
+  --brand-fg: #1c1c1c;
+  --brand-accent: #cd3e2d;
+  --brand-accent-hover: #b03525;
+  --brand-accent-muted: rgba(205,62,45,0.12);
+  --panel: #d8d6c8;
+  --panel-raised: #cac8ba;
+  --text-secondary: #5a5850;
+  --text-tertiary: #888070;
+  --border: rgba(28,28,28,0.12);
+  --border-strong: rgba(28,28,28,0.22);
+  --shadow-sm: 0 1px 4px rgba(28,28,28,0.08);
+  --shadow-md: 0 4px 20px rgba(28,28,28,0.10);
+  --shadow-lg: 0 12px 48px rgba(28,28,28,0.12);
+  --ease-out: cubic-bezier(0.22,1,0.36,1);
+  --ease-in-out: cubic-bezier(0.4,0,0.2,1);
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+  --nav-h: 68px;
+  --section-pad: clamp(4rem, 8vw, 7rem);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background: var(--brand-bg);
+  color: var(--brand-fg);
+}
+body {
+  overflow-x: clip;
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.65;
+  background: var(--brand-bg);
+  color: var(--brand-fg);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease-out);
+}
+body.ready { opacity: 1; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+ul, ol { list-style: none; }
+p { max-width: 68ch; }
+
+/* ============================================================
+   SKIP LINK
+   ============================================================ */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 9999;
+  background: var(--brand-accent);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: 600;
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ============================================================
+   BACKGROUND ENVIRONMENT LAYER
+   ============================================================ */
+.env-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.env-layer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 20%, rgba(205,62,45,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 85% 80%, rgba(28,28,28,0.03) 0%, transparent 60%);
+  animation: envDrift 60s ease-in-out infinite alternate;
+}
+.env-grain {
+  position: absolute;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+  animation: grainShift 8s steps(10) infinite;
+  opacity: 0.5;
+}
+@keyframes envDrift {
+  0% { transform: scale(1) translate(0,0); }
+  100% { transform: scale(1.06) translate(-2%, 2%); }
+}
+@keyframes grainShift {
+  0%,100% { transform: translate(0,0); }
+  10% { transform: translate(-2%,-3%); }
+  20% { transform: translate(3%,2%); }
+  30% { transform: translate(-1%,4%); }
+  40% { transform: translate(4%,-1%); }
+  50% { transform: translate(-3%,3%); }
+  60% { transform: translate(2%,-4%); }
+  70% { transform: translate(-4%,1%); }
+  80% { transform: translate(1%,3%); }
+  90% { transform: translate(3%,-2%); }
+}
+
+/* ============================================================
+   HEADER NAV
+   ============================================================ */
+#nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+  background: rgba(227,225,212,0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s var(--ease-out), background 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out);
+}
+#nav.scrolled {
+  border-color: var(--border);
+  background: rgba(227,225,212,0.97);
+  box-shadow: var(--shadow-sm);
+}
+#nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+#nav-logo {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  flex-shrink: 0;
+}
+#nav-logo img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+#nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+.nav-link {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--brand-fg);
+  opacity: 0.75;
+  transition: opacity 0.2s, color 0.2s;
+  text-transform: uppercase;
+}
+.nav-link:hover, .nav-link.active { opacity: 1; color: var(--brand-accent); }
+.nav-cta {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.25rem;
+  background: var(--brand-accent);
+  color: #fff;
+  border-radius: 3px;
+  transition: background 0.2s var(--ease-out), transform 0.15s var(--ease-out);
+}
+.nav-cta:hover { background: var(--brand-accent-hover); transform: translateY(-1px); }
+#nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  cursor: pointer;
+}
+#nav-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--brand-fg);
+  border-radius: 2px;
+  transition: transform 0.3s var(--ease-out), opacity 0.3s;
+}
+#nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+#nav-hamburger.open span:nth-child(2) { opacity: 0; }
+#nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+#nav-mobile {
+  display: none;
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background: rgba(227,225,212,0.98);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  padding: 1.5rem clamp(1.25rem,4vw,2.5rem) 2rem;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+#nav-mobile.open { display: flex; }
+.nav-mobile-link {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.8;
+  transition: opacity 0.2s, color 0.2s;
+}
+.nav-mobile-link:hover { opacity: 1; color: var(--brand-accent); }
+.nav-mobile-cta {
+  display: inline-block;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  background: var(--brand-accent);
+  color: #fff;
+  border-radius: 3px;
+  text-align: center;
+  transition: background 0.2s;
+}
+.nav-mobile-cta:hover { background: var(--brand-accent-hover); }
+
+@media (max-width: 860px) {
+  #nav-links { display: none; }
+  #nav-hamburger { display: flex; }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+#auto-hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  padding-top: var(--nav-h);
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  display: block;
+}
+.hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(28,28,28,0.35) 0%, rgba(28,28,28,0.15) 30%, rgba(28,28,28,0.55) 70%, rgba(28,28,28,0.82) 100%),
+    linear-gradient(to right, rgba(28,28,28,0.4) 0%, transparent 60%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(3rem,6vw,5rem) clamp(1.25rem,4vw,2.5rem) clamp(3.5rem,6vw,5rem);
+}
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+  background: rgba(205,62,45,0.15);
+  border: 1px solid rgba(205,62,45,0.35);
+  border-radius: 3px;
+  padding: 0.35rem 0.75rem;
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(6px);
+}
+.hero-kicker-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--brand-accent);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.7); }
+}
+.hero-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(28,28,28,0.5);
+  max-width: 22ch;
+  margin-bottom: 1.75rem;
+}
+.hero-heading em {
+  font-style: normal;
+  color: #e8a090;
+}
+.hero-body {
+  max-width: 58ch;
+  color: rgba(255,255,255,0.88);
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  line-height: 1.72;
+  margin-bottom: 2.5rem;
+  text-shadow: 0 1px 4px rgba(28,28,28,0.4);
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.875rem 2rem;
+  background: var(--brand-accent);
+  color: #fff;
+  border-radius: 3px;
+  transition: background 0.2s var(--ease-out), transform 0.15s var(--ease-out), box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(205,62,45,0.35);
+}
+.btn-primary:hover {
+  background: var(--brand-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(205,62,45,0.4);
+}
+.btn-ghost-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.875rem 1.5rem;
+  color: rgba(255,255,255,0.9);
+  border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: 3px;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.btn-ghost-light:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: rgba(255,255,255,0.7);
+  transform: translateY(-1px);
+}
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255,255,255,0.15);
+}
+.hero-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.55);
+  margin-bottom: 0.3rem;
+}
+.hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1;
+  text-shadow: 0 2px 8px rgba(28,28,28,0.4);
+}
+.hero-stat-sub {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.6);
+  margin-top: 0.2rem;
+}
+
+/* ============================================================
+   MARQUEE
+   ============================================================ */
+#marquee-strip {
+  position: relative;
+  z-index: 10;
+  background: var(--brand-fg);
+  overflow: hidden;
+  padding: 0;
+  border-top: 2px solid var(--brand-accent);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 38s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+.marquee-inner {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 2.5rem;
+  height: 46px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(227,225,212,0.65);
+  white-space: nowrap;
+  border-right: 1px solid rgba(255,255,255,0.07);
+}
+.marquee-item-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--brand-accent);
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   SHARED SECTION STYLES
+   ============================================================ */
+.section-inner {
+  position: relative;
+  z-index: 10;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: var(--section-pad) clamp(1.25rem, 4vw, 2.5rem);
+}
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.section-kicker::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--brand-accent);
+  flex-shrink: 0;
+}
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.5vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--brand-fg);
+  margin-bottom: 1.25rem;
+}
+.section-body {
+  color: var(--text-secondary);
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  line-height: 1.75;
+  max-width: 62ch;
+  margin-bottom: 2.5rem;
+}
+.observe-me {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+}
+.observe-me.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+.stagger-child {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+}
+.stagger-child.in { opacity: 1; transform: translateY(0); }
+
+/* ============================================================
+   PAIN POINTS
+   ============================================================ */
+#auto-pain-points {
+  position: relative;
+  z-index: 10;
+  background: var(--panel);
+}
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 1.5px;
+}
+.pain-card {
+  background: var(--brand-bg);
+  padding: 2rem 1.75rem;
+  border-left: 3px solid transparent;
+  transition: border-color 0.3s var(--ease-out), box-shadow 0.3s, background 0.2s;
+}
+.pain-card:hover {
+  border-color: var(--brand-accent);
+  box-shadow: inset 4px 0 0 var(--brand-accent), var(--shadow-sm);
+  background: #e8e6d9;
+}
+.pain-card-number {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-accent);
+  margin-bottom: 0.75rem;
+  opacity: 0.8;
+}
+.pain-card-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--brand-fg);
+  margin-bottom: 0.85rem;
+  letter-spacing: 0.01em;
+}
+.pain-card-text {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: none;
+}
+
+/* ============================================================
+   SERVICE FIT
+   ============================================================ */
+#auto-service-fit {
+  position: relative;
+  z-index: 10;
+  background: var(--brand-bg);
+}
+.service-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 900px) {
+  .service-layout { grid-template-columns: 1fr; }
+}
+.service-intro { grid-column: 1 / -1; }
+.service-grid {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+  gap: 1.25rem;
+}
+.service-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1.75rem;
+  transition: box-shadow 0.3s var(--ease-out), transform 0.25s var(--ease-out), border-color 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--brand-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out);
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+}
+.service-card-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-accent-muted);
+  border-radius: 4px;
+  margin-bottom: 1.25rem;
+  flex-shrink: 0;
+}
+.service-card-icon svg { width: 20px; height: 20px; }
+.service-card-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--brand-fg);
+  margin-bottom: 0.75rem;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+}
+.service-card-text {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  max-width: none;
+}
+
+/* ============================================================
+   PROOF
+   ============================================================ */
+#auto-proof {
+  position: relative;
+  z-index: 10;
+  background: var(--brand-fg);
+  color: #fff;
+  overflow: hidden;
+}
+#auto-proof::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 90% 10%, rgba(205,62,45,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 10% 90%, rgba(205,62,45,0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+.proof-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .proof-layout { grid-template-columns: 1fr; }
+}
+.proof-image-wrap {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+.proof-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s var(--ease-out);
+}
+.proof-image-wrap:hover img { transform: scale(1.04); }
+.proof-image-badge {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+  background: rgba(28,28,28,0.85);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 3px;
+  padding: 0.5rem 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  backdrop-filter: blur(8px);
+}
+.proof-content .section-kicker { color: #e8a090; }
+.proof-content .section-kicker::before { background: #e8a090; }
+.proof-content .section-heading { color: #fff; }
+.proof-body {
+  color: rgba(255,255,255,0.72);
+  font-size: clamp(0.9rem, 1.4vw, 1rem);
+  line-height: 1.78;
+  margin-bottom: 2rem;
+  max-width: 60ch;
+}
+.proof-stats-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+}
+.proof-stat-num {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--brand-accent);
+  line-height: 1;
+}
+.proof-stat-desc {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.25rem;
+  letter-spacing: 0.02em;
+}
+.proof-quote-block {
+  border-left: 3px solid var(--brand-accent);
+  padding-left: 1.25rem;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* ============================================================
+   CTA BAND
+   ============================================================ */
+#auto-cta-band {
+  position: relative;
+  z-index: 10;
+  background: var(--brand-bg);
+  overflow: hidden;
+}
+#auto-cta-band::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 50%, rgba(205,62,45,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+.cta-band-inner {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.cta-band-inner .section-kicker {
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+.cta-band-inner .section-kicker::before { display: none; }
+.cta-band-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.06;
+  color: var(--brand-fg);
+  margin-bottom: 1.25rem;
+  letter-spacing: -0.01em;
+}
+.cta-band-body {
+  color: var(--text-secondary);
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+  max-width: 58ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+.cta-band-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+.btn-primary-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 1.0625rem 2.5rem;
+  background: var(--brand-accent);
+  color: #fff;
+  border-radius: 3px;
+  box-shadow: 0 6px 24px rgba(205,62,45,0.35);
+  transition: background 0.2s var(--ease-out), transform 0.15s, box-shadow 0.2s;
+}
+.btn-primary-lg:hover {
+  background: var(--brand-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 32px rgba(205,62,45,0.42);
+}
+.cta-note {
+  margin-top: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   CONTACT FORM SECTION
+   ============================================================ */
+#contact-section {
+  position: relative;
+  z-index: 10;
+  background: var(--panel);
+  border-top: 1px solid var(--border);
+}
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .contact-layout { grid-template-columns: 1fr; }
+}
+.contact-details-heading {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--brand-fg);
+  margin-bottom: 1.5rem;
+}
+.contact-detail-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  margin-bottom: 1.25rem;
+}
+.contact-detail-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand-accent-muted);
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+.contact-detail-icon svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--brand-accent);
+}
+.contact-detail-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-bottom: 0.25rem;
+}
+.contact-detail-value {
+  font-size: 0.9rem;
+  color: var(--brand-fg);
+  line-height: 1.55;
+}
+.contact-detail-value a {
+  color: var(--brand-accent);
+  transition: opacity 0.2s;
+}
+.contact-detail-value a:hover { opacity: 0.75; }
+.contact-socials {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+.contact-social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--brand-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.contact-social-link:hover {
+  background: var(--brand-accent);
+  border-color: var(--brand-accent);
+  transform: translateY(-2px);
+}
+.contact-social-link:hover svg { fill: #fff; }
+.contact-social-link svg { width: 15px; height: 15px; fill: var(--brand-fg); transition: fill 0.2s; }
+
+/* Form */
+.form-heading {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--brand-fg);
+  margin-bottom: 1.5rem;
+}
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+@media (max-width: 600px) {
+  .form-row { grid-template-columns: 1fr; }
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.form-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.form-input, .form-textarea {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  color: var(--brand-fg);
+  background: var(--brand-bg);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 3px;
+  padding: 0.7rem 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  width: 100%;
+}
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--brand-accent);
+  box-shadow: 0 0 0 3px rgba(205,62,45,0.12);
+}
+.form-textarea { resize: vertical; min-height: 130px; }
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text-tertiary); }
+.form-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 0.9375rem 2rem;
+  background: var(--brand-accent);
+  color: #fff;
+  border-radius: 3px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s var(--ease-out), transform 0.15s, box-shadow 0.2s;
+  box-shadow: 0 4px 16px rgba(205,62,45,0.3);
+  text-shadow: none;
+  min-height: 44px;
+}
+.form-submit:hover:not(:disabled) {
+  background: var(--brand-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(205,62,45,0.38);
+}
+.form-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+.form-status {
+  font-size: 0.875rem;
+  padding: 0.75rem 1rem;
+  border-radius: 3px;
+  display: none;
+}
+.form-status.success {
+  display: block;
+  background: rgba(34,139,34,0.1);
+  border: 1px solid rgba(34,139,34,0.3);
+  color: #1a6e1a;
+}
+.form-status.error {
+  display: block;
+  background: rgba(205,62,45,0.08);
+  border: 1px solid rgba(205,62,45,0.3);
+  color: var(--brand-accent);
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+#site-footer {
+  position: relative;
+  z-index: 10;
+  background: var(--brand-fg);
+  color: rgba(255,255,255,0.6);
+  padding: 3rem clamp(1.25rem,4vw,2.5rem) 2rem;
+}
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 1.75rem;
+}
+@media (max-width: 780px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .footer-brand-col { grid-column: 1 / -1; }
+}
+@media (max-width: 500px) {
+  .footer-inner { grid-template-columns: 1fr; }
+}
+.footer-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  height: 30px;
+  margin-bottom: 1rem;
+}
+.footer-logo-wrap img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1) opacity(0.8);
+}
+.footer-tagline {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: rgba(255,255,255,0.45);
+  max-width: 34ch;
+  margin-bottom: 1.25rem;
+}
+.footer-col-heading {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 1rem;
+}
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.footer-link {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.55);
+  transition: color 0.2s;
+}
+.footer-link:hover { color: #fff; }
+.footer-bottom {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.footer-legal {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.3);
+  line-height: 1.6;
+}
+.footer-legal a { color: rgba(255,255,255,0.45); transition: color 0.2s; }
+.footer-legal a:hover { color: rgba(255,255,255,0.75); }
+.footer-disclaimer {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.22);
+  text-align: right;
+  max-width: 48ch;
+}
+@media (max-width: 600px) { .footer-disclaimer { text-align: left; } }
+
+/* ============================================================
+   FOCUS VISIBLE
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ============================================================
+   REDUCED MOTION
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .observe-me, .stagger-child {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================
+   TOUCH / COARSE POINTER
+   ============================================================ */
+@media (pointer: coarse) {
+  .btn-primary, .btn-ghost-light, .btn-primary-lg, .nav-cta, .form-submit {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Skip link -->
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- Background environment -->
+<div class="env-layer" aria-hidden="true">
+  <div class="env-grain"></div>
+</div>
+
+<!-- ============================================================
+     HEADER NAV
+     ============================================================ -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div id="nav-inner">
+    <a href="/" id="nav-logo" aria-label="GlobalSDO — Home">
+      <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-3.png" alt="GlobalSDO">
+    </a>
+    <div id="nav-links" role="list">
+      <a href="index.html" class="nav-link" role="listitem">Home</a>
+      <a href="why-globalsdo.html" class="nav-link" role="listitem">Why Us</a>
+      <a href="services.html" class="nav-link" role="listitem">Services</a>
+      <a href="industries-automotive-auto-components.html" class="nav-link active" role="listitem" aria-current="page">Automotive</a>
+      <a href="industries-specialty-fine-chemicals.html" class="nav-link" role="listitem">Chemicals</a>
+      <a href="industries-api-pharma-intermediates.html" class="nav-link" role="listitem">API & Pharma</a>
+      <a href="industries-engineering-equipment.html" class="nav-link" role="listitem">Engineering</a>
+      <a href="industries-epc-industrial-manufacturing.html" class="nav-link" role="listitem">EPC & Manufacturing</a>
+    </div>
+    <button id="nav-hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile nav -->
+<div id="nav-mobile" role="navigation" aria-label="Mobile navigation">
+  <a href="/" class="nav-mobile-link">Home</a>
+  <a href="/industries/automotive-auto-components" class="nav-mobile-link">Automotive</a>
+  <a href="#contact-section" class="nav-mobile-link">Contact</a>
+  <a href="#auto-cta-band" class="nav-mobile-cta">Book a Call</a>
+</div>
+
+<!-- ============================================================
+     MAIN
+     ============================================================ -->
+<main id="main" tabindex="-1">
+
+  <!-- HERO -->
+  <section id="auto-hero" aria-label="Hero">
+    <div class="hero-bg" aria-hidden="true">
+      <img src="assets/hero-automotive-oem.jpg" alt="" loading="eager">
+    </div>
+    <div class="hero-content">
+      <div class="hero-kicker observe-me">
+        <span class="hero-kicker-dot" aria-hidden="true"></span>
+        Automotive &amp; Auto-Component Exporters
+      </div>
+      <h1 class="hero-heading observe-me" style="transition-delay:0.08s">
+        Outsourced SDR for Auto-Component Exporters. Outreach That Speaks <em>OEM Procurement.</em>
+      </h1>
+      <p class="hero-body observe-me" style="transition-delay:0.16s">
+        Winning a Tier 1 or Tier 2 supply contract starts long before an RFQ lands in your inbox. Procurement teams at OEMs filter suppliers on IATF 16949 compliance, PPAP submission readiness, and APQP track record before they open a conversation. Generic outreach that ignores this context gets deleted.
+      </p>
+      <p class="hero-body observe-me" style="transition-delay:0.2s">
+        GlobalSDO runs dedicated SDR programs for automotive OEMs and auto-component manufacturers targeting international buyers in the US, Europe, GCC, and Southeast Asia. Our team references PPAP documentation milestones, APQP phase gates, and OEM vendor-qualification requirements in outbound messaging because those are the terms procurement engineers and quality managers actually respond to.
+      </p>
+      <div class="hero-actions observe-me" style="transition-delay:0.26s">
+        <a href="#auto-cta-band" class="btn-primary">
+          Book a Pipeline Strategy Call
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#auto-service-fit" class="btn-ghost-light">How It Works</a>
+      </div>
+      <div class="hero-stats observe-me" style="transition-delay:0.34s" aria-label="Key figures">
+        <div>
+          <div class="hero-stat-label">Businesses Supported</div>
+          <div class="hero-stat-value">140+</div>
+          <div class="hero-stat-sub">Industrial &amp; manufacturing exporters</div>
+        </div>
+        <div>
+          <div class="hero-stat-label">Team Specialists</div>
+          <div class="hero-stat-value">100+</div>
+          <div class="hero-stat-sub">Engineers &amp; SDR specialists</div>
+        </div>
+        <div>
+          <div class="hero-stat-label">Target Markets</div>
+          <div class="hero-stat-value">US, EU, GCC, SEA</div>
+          <div class="hero-stat-sub">OEM &amp; Tier 1 accounts</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div id="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <div class="marquee-inner">
+        <div class="marquee-item"><span class="marquee-item-dot"></span>IATF 16949 Outreach</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>PPAP-Aware Messaging</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>APQP Phase Alignment</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>OEM Vendor Qualification</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>Tier 1 / Tier 2 Suppliers</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>Procurement Stakeholders</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>Engineering Contacts</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>Quality Assurance Buyers</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>US &amp; Europe Markets</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>GCC &amp; Southeast Asia</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>Buying Committee ABM</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>Multi-Threaded Outreach</div>
+      </div>
+      <div class="marquee-inner" aria-hidden="true">
+        <div class="marquee-item"><span class="marquee-item-dot"></span>IATF 16949 Outreach</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>PPAP-Aware Messaging</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>APQP Phase Alignment</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>OEM Vendor Qualification</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>Tier 1 / Tier 2 Suppliers</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>Procurement Stakeholders</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>Engineering Contacts</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>Quality Assurance Buyers</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>US &amp; Europe Markets</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>GCC &amp; Southeast Asia</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>Buying Committee ABM</div>
+        <div class="marquee-item"><span class="marquee-item-dot"></span>Multi-Threaded Outreach</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAIN POINTS -->
+  <section id="auto-pain-points" aria-labelledby="pain-heading">
+    <div class="section-inner">
+      <div class="observe-me">
+        <div class="section-kicker">Pipeline Breakdown</div>
+        <h2 class="section-heading" id="pain-heading">Where Automotive Export Pipelines Break Down</h2>
+        <p class="section-body">Auto-component exporters face a specific set of outreach problems that generic SDR agencies are not equipped to handle. These are the patterns we see consistently.</p>
+      </div>
+      <div class="pain-grid" role="list">
+        <div class="pain-card stagger-child" role="listitem" style="transition-delay:0.05s">
+          <div class="pain-card-number">01</div>
+          <div class="pain-card-title">Vendor Qualification Is a Gatekeeper, Not a Formality</div>
+          <p class="pain-card-text">OEM procurement teams run structured vendor-approval processes that include quality system audits, PPAP submissions, and APQP sign-offs before they will place a trial order. Outreach that treats vendor qualification as a back-office step gets disqualified early. Your outbound messaging needs to signal that you understand this process and are ready for it.</p>
+        </div>
+        <div class="pain-card stagger-child" role="listitem" style="transition-delay:0.1s">
+          <div class="pain-card-number">02</div>
+          <div class="pain-card-title">Multi-Stakeholder OEM Deals Require Multi-Threaded Outreach</div>
+          <p class="pain-card-text">A supply decision at an OEM or Tier 1 plant involves procurement, engineering, quality assurance, and sometimes plant operations. Single-threaded outreach that reaches only one contact stalls the moment that contact changes roles, goes quiet, or refers you internally without context. When one thread goes cold, the deal should not stop.</p>
+        </div>
+        <div class="pain-card stagger-child" role="listitem" style="transition-delay:0.15s">
+          <div class="pain-card-number">03</div>
+          <div class="pain-card-title">CAPEX-Driven Buying Cycles Demand Patience and Precision</div>
+          <p class="pain-card-text">Tooling investments, production-line changes, and new supplier onboarding are budget events tied to program launches or annual CAPEX planning cycles. Outreach timed poorly, or aimed at accounts that are not yet in a buying window, produces noise. Identifying which accounts are actively sourcing or planning program changes is the work that must happen before a single call is made.</p>
+        </div>
+        <div class="pain-card stagger-child" role="listitem" style="transition-delay:0.2s">
+          <div class="pain-card-number">04</div>
+          <div class="pain-card-title">Technical Buyers Filter Out Generic Sales Language Immediately</div>
+          <p class="pain-card-text">A supplier quality engineer or a global sourcing manager at a Tier 1 OEM reads dozens of outbound messages each week. Messages that use marketing generalities instead of spec-sheet and compliance language are dismissed in seconds. Credibility is established in the first two lines or not at all.</p>
+        </div>
+        <div class="pain-card stagger-child" role="listitem" style="transition-delay:0.25s">
+          <div class="pain-card-number">05</div>
+          <div class="pain-card-title">Verifying Real Decision-Makers at OEM Plants Is Difficult</div>
+          <p class="pain-card-text">Job titles at large OEMs are inconsistent across regions and business units. The person with actual purchase authority for a component category in one plant may carry a different title at a sister facility. Outdated contact databases that do not reflect current reporting structures produce wasted outreach and wrong-person meetings.</p>
+        </div>
+        <div class="pain-card stagger-child" role="listitem" style="transition-delay:0.3s">
+          <div class="pain-card-number">06</div>
+          <div class="pain-card-title">Compliance and Certification Gatekeeping Adds Friction</div>
+          <p class="pain-card-text">IATF 16949 certification status, customer-specific requirements, and regional regulatory compliance are often checked before a supplier is even invited to submit a quote. Outreach that does not preemptively address certification readiness fails at the qualification stage, not the pricing stage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE FIT -->
+  <section id="auto-service-fit" aria-labelledby="service-heading">
+    <div class="section-inner">
+      <div class="service-intro observe-me">
+        <div class="section-kicker">How We Help</div>
+        <h2 class="section-heading" id="service-heading">How GlobalSDO Maps to the Automotive Buyer Journey</h2>
+        <p class="section-body">OEM and Tier 1 supplier deals follow a defined sequence: account identification, stakeholder mapping, initial qualification conversation, RFQ, PPAP/APQP entry, and approved-vendor listing. GlobalSDO's services are built to support the front end of that sequence so your sales team picks up at qualified conversation, not cold outreach.</p>
+      </div>
+      <div class="service-grid" role="list">
+        <div class="service-card stagger-child" role="listitem" style="transition-delay:0.05s">
+          <div class="service-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="10" r="8" stroke="#cd3e2d" stroke-width="1.6"/>
+              <circle cx="10" cy="10" r="3.5" fill="#cd3e2d" opacity="0.4"/>
+              <path d="M10 2v3M10 15v3M2 10h3M15 10h3" stroke="#cd3e2d" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="service-card-title">ICP and TAM Mapping for OEM and Tier 1 Accounts</div>
+          <p class="service-card-text">We define your ideal customer profile by component category, vehicle program type, and production geography, then map total addressable accounts across target markets in the US, Europe, GCC, and Southeast Asia. Account selection prioritizes buyers with active sourcing programs and supplier-diversification mandates, not just company size.</p>
+        </div>
+        <div class="service-card stagger-child" role="listitem" style="transition-delay:0.1s">
+          <div class="service-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="7" cy="7" r="3" stroke="#cd3e2d" stroke-width="1.5"/>
+              <circle cx="14" cy="5" r="2" stroke="#cd3e2d" stroke-width="1.4"/>
+              <circle cx="14" cy="14" r="2" stroke="#cd3e2d" stroke-width="1.4"/>
+              <path d="M10 7.5h2M12 5H11M12 14H11M10 12.5h1" stroke="#cd3e2d" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M7 10v2" stroke="#cd3e2d" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="service-card-title">Procurement, Engineering, and Quality Stakeholder Identification</div>
+          <p class="service-card-text">For each target account, we identify the actual buying committee: global sourcing manager, supplier quality engineer, commodity buyer, and plant procurement lead. We verify current role, reporting structure, and geographic responsibility before any outreach begins, so your team is not introducing itself to the wrong person.</p>
+        </div>
+        <div class="service-card stagger-child" role="listitem" style="transition-delay:0.15s">
+          <div class="service-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="4" width="16" height="12" rx="2" stroke="#cd3e2d" stroke-width="1.5"/>
+              <path d="M5 8h6M5 11h4M13 11l1.5 2 2.5-3" stroke="#cd3e2d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="service-card-title">PPAP-Aware and APQP-Referenced Outbound Messaging</div>
+          <p class="service-card-text">Our outreach cadences reference PPAP submission readiness, APQP phase alignment, and IATF 16949 compliance context where relevant to the buyer's role. A supplier quality engineer receives different messaging than a global commodity buyer. Channel mix covers email, LinkedIn, and calling across time zones matched to the buyer's region.</p>
+        </div>
+        <div class="service-card stagger-child" role="listitem" style="transition-delay:0.2s">
+          <div class="service-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 10h12" stroke="#cd3e2d" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="4" cy="7" r="2" stroke="#cd3e2d" stroke-width="1.4"/>
+              <circle cx="10" cy="4" r="2" stroke="#cd3e2d" stroke-width="1.4"/>
+              <circle cx="16" cy="7" r="2" stroke="#cd3e2d" stroke-width="1.4"/>
+              <circle cx="10" cy="16" r="2" stroke="#cd3e2d" stroke-width="1.4"/>
+              <path d="M10 6v8M4 9v1M16 9v1" stroke="#cd3e2d" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="service-card-title">Buying-Committee ABM for Multi-Stakeholder OEM Deals</div>
+          <p class="service-card-text">We run multi-threaded, account-based outreach across procurement, engineering, and quality contacts simultaneously within each target account. This prevents single-point-of-failure stalls and builds internal awareness at the OEM before your sales team enters a formal qualification conversation.</p>
+        </div>
+        <div class="service-card stagger-child" role="listitem" style="transition-delay:0.25s">
+          <div class="service-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 5h14M3 10h10M3 15h7" stroke="#cd3e2d" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="15.5" cy="14.5" r="3" stroke="#cd3e2d" stroke-width="1.4"/>
+              <path d="M14 14.5l1 1 2-2" stroke="#cd3e2d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="service-card-title">Qualified Meeting Handoff with Full Contact and Account Context</div>
+          <p class="service-card-text">Meetings are handed off with verified stakeholder details, a summary of the qualification conversation, the buyer's stated sourcing need or program timeline, and notes on any compliance requirements raised. Your engineering or sales team walks into the meeting informed, not starting from scratch.</p>
+        </div>
+        <div class="service-card stagger-child" role="listitem" style="transition-delay:0.3s">
+          <div class="service-card-icon" aria-hidden="true">
+            <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="5" width="6" height="10" rx="1.5" stroke="#cd3e2d" stroke-width="1.4"/>
+              <rect x="11" y="5" width="6" height="10" rx="1.5" stroke="#cd3e2d" stroke-width="1.4"/>
+              <path d="M9 10h2" stroke="#cd3e2d" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="service-card-title">Dedicated SDR Pod, One Client Per Pod</div>
+          <p class="service-card-text">Every client runs on a dedicated pod: one strategist, dedicated SDRs, and data and operations support. No shared teams, no pooled capacity. The pod ramps on your component categories, your certifications, and your target geographies, then operates as an extension of your export sales function.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section id="auto-proof" aria-labelledby="proof-heading">
+    <div class="section-inner">
+      <div class="proof-layout">
+        <div class="proof-image-col observe-me">
+          <div class="proof-image-wrap">
+            <img src="assets/proof-precision-manufacturing.jpg" alt="High-tolerance precision automotive components under quality inspection with measurement instruments" loading="lazy">
+            <div class="proof-image-badge" aria-hidden="true">Precision Component Mfg — Case Study</div>
+          </div>
+        </div>
+        <div class="proof-content observe-me" style="transition-delay:0.12s">
+          <div class="section-kicker">Track Record</div>
+          <h2 class="section-heading" id="proof-heading">Precision Component Manufacturing: From Referral-Dependent to Structured International Outreach</h2>
+          <div class="proof-stats-row" aria-label="Result figures">
+            <div>
+              <div class="proof-stat-num">140+</div>
+              <div class="proof-stat-desc">Businesses supported across industrial verticals</div>
+            </div>
+            <div>
+              <div class="proof-stat-num">100+</div>
+              <div class="proof-stat-desc">Engineers &amp; specialists in export sales programs</div>
+            </div>
+          </div>
+          <p class="proof-body">One of the clearest validations of what engineering-fluent SDR changes in automotive outreach comes from work GlobalSDO completed with an anonymized precision component manufacturing MNC targeting international OEM and Tier 1 accounts.</p>
+          <p class="proof-body">The company manufactured high-tolerance components supplied into automotive programs, but its international pipeline depended almost entirely on referrals and trade-show contacts. There was no structured outreach process for reaching procurement or supplier quality stakeholders at OEM accounts in new geographies, and no system for identifying which accounts were actively sourcing or running new vehicle programs.</p>
+          <p class="proof-body">GlobalSDO built account selection criteria around component category fit and program-launch timing. Stakeholder mapping covered commodity buyers, supplier quality engineers, and plant-level procurement leads. Outreach messaging referenced PPAP readiness and IATF 16949 compliance context appropriate to each buyer role. Multi-threaded outreach ran across procurement and engineering contacts simultaneously to prevent single-contact stalls.</p>
+          <blockquote class="proof-quote-block">
+            The result was a shift from episodic, referral-driven conversations to a repeatable outbound process reaching named decision-makers at OEM and Tier 1 accounts across target export markets. The company entered qualification conversations with buyers who had already engaged on component specs and supplier requirements.
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section id="auto-cta-band" aria-labelledby="cta-heading">
+    <div class="section-inner">
+      <div class="cta-band-inner observe-me">
+        <div class="section-kicker">Get Started</div>
+        <h2 class="cta-band-heading" id="cta-heading">Book a Free Pipeline Strategy Call</h2>
+        <p class="cta-band-body">If your auto-component export pipeline depends on referrals, trade shows, or inbound inquiries, a pipeline strategy call is the right starting point. We review your current ICP, target geographies, and outreach gaps, and outline what a structured SDR program would look like for your component category and target OEM accounts. No commitment required.</p>
+        <div class="cta-band-actions">
+          <a href="#contact-section" class="btn-primary-lg">
+            Book a Free Pipeline Strategy Call
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M3.5 9h11M10 5l4.5 4L10 13" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <p class="cta-note">No commitment required — strategy call is free</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section id="contact-section" aria-labelledby="contact-heading">
+    <div class="section-inner">
+      <div class="observe-me" style="margin-bottom:3rem">
+        <div class="section-kicker">Contact GlobalSDO</div>
+        <h2 class="section-heading" id="contact-heading">Start the Conversation</h2>
+        <p class="section-body">Fill in the form and we will be in touch to schedule your pipeline strategy call. Or reach us directly using the details below.</p>
+      </div>
+      <div class="contact-layout">
+        <!-- Contact details -->
+        <div class="observe-me" style="transition-delay:0.08s">
+          <div class="contact-details-heading">Get in Touch</div>
+          <div class="contact-detail-row">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M2.5 5.5A2 2 0 0 1 4.5 3.5h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-9zm1.5.68V15a.5.5 0 0 0 .5.5h11a.5.5 0 0 0 .5-.5V6.18l-6 3.75-6-3.75zm0-1.59 6 3.75 6-3.75A.5.5 0 0 0 15.5 5h-11a.5.5 0 0 0-.5.59z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-value"><a href="mailto:hello@motm.tech">hello@motm.tech</a></div>
+            </div>
+          </div>
+          <div class="contact-detail-row">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 3A1.5 1.5 0 0 0 3 4.5v1c0 6.075 4.925 11 11 11h1a1.5 1.5 0 0 0 1.5-1.5v-1.94a.75.75 0 0 0-.531-.719l-3.25-.975a.75.75 0 0 0-.812.256l-.812 1.083a9.509 9.509 0 0 1-4.5-4.5l1.083-.812a.75.75 0 0 0 .256-.812l-.975-3.25A.75.75 0 0 0 6.44 3H4.5z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Phone</div>
+              <div class="contact-detail-value"><a href="tel:+918885831688">+91 8885831688</a></div>
+            </div>
+          </div>
+          <div class="contact-detail-row">
+            <div class="contact-detail-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a6 6 0 0 0-6 6c0 4 6 10 6 10s6-6 6-10a6 6 0 0 0-6-6zm0 8a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg>
+            </div>
+            <div>
+              <div class="contact-detail-label">Address</div>
+              <div class="contact-detail-value">Beside Mahindra Showroom, First Floor, Reality Warehousing Pvt Ltd,<br>Gat No.-1337/1, Pune-Nagar Road, Wagholi, Pune-412207</div>
+            </div>
+          </div>
+          <div class="contact-socials" aria-label="Social links">
+            <a href="https://www.facebook.com/motmtechnologies?mibextid=ZbWKwL" class="contact-social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M18 10a8 8 0 1 0-9.25 7.903V12.75H6.75v-2.75H8.75V8.25c0-2 1.225-3 2.988-3 .866 0 1.762.078 2.762.23v1.97h-1.25c-.512 0-.75.24-.75.6v1.45h1.938l-.313 2.75H12.5v5.153A8.003 8.003 0 0 0 18 10z"/></svg>
+            </a>
+            <a href="https://in.linkedin.com/company/mot-marketings" class="contact-social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M16.338 16.338H13.67v-4.177c0-1-.018-2.285-1.39-2.285-1.393 0-1.607 1.088-1.607 2.213v4.249H8.005V7.75h2.557v1.17h.035c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.713zM4.91 6.575a1.545 1.545 0 1 1 0-3.09 1.545 1.545 0 0 1 0 3.09zm1.337 9.763H3.57V7.75h2.677v8.588zM17.668 2H2.328C1.595 2 1 2.581 1 3.298v13.403C1 17.42 1.595 18 2.328 18h15.34C18.406 18 19 17.42 19 16.701V3.298C19 2.581 18.406 2 17.668 2z"/></svg>
+            </a>
+            <a href="http://13.126.115.53" class="contact-social-link" aria-label="Website" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a8 8 0 1 0 0 16A8 8 0 0 0 10 2zm0 1.5c.36 0 .84.275 1.34 1.025.27.41.525.94.73 1.575H7.93c.205-.635.46-1.165.73-1.575C9.16 3.775 9.64 3.5 10 3.5zm-2.2.4C7.5 4.44 7.24 5 7.05 5.6c-.37.01-.73.04-1.07.08A6.52 6.52 0 0 1 7.8 3.9zm4.4 0a6.52 6.52 0 0 1 1.82 1.78c-.34-.04-.7-.07-1.07-.08-.19-.6-.45-1.16-.75-1.7zM4.38 7.1H6c-.06.6-.09 1.23-.09 1.9H4.07a6.46 6.46 0 0 1 .31-1.9zm3.12 0h5c.06.58.1 1.22.1 1.9H7.4c0-.68.04-1.32.1-1.9zm5.5 0h1.62a6.46 6.46 0 0 1 .31 1.9h-1.84c0-.67-.03-1.3-.09-1.9zM4.07 10.5H5.9c.01.67.05 1.3.12 1.9H4.39a6.46 6.46 0 0 1-.32-1.9zm3.33 0h5.2c-.07.68-.12 1.32-.13 1.9H7.53c-.01-.58-.06-1.22-.13-1.9zm5.7 0h1.83a6.46 6.46 0 0 1-.32 1.9h-1.63c.07-.6.11-1.23.12-1.9zm-9.14 3.4h1.1c.19.59.44 1.15.74 1.68A6.52 6.52 0 0 1 3.96 13.9zm2.57 0h6.94c-.2.63-.46 1.16-.73 1.57-.5.75-.98 1.03-1.34 1.03s-.84-.28-1.34-1.03c-.27-.41-.53-.94-.73-1.57zm7.51 0h1.1a6.52 6.52 0 0 1-1.84 1.68c.3-.53.55-1.09.74-1.68z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact form -->
+        <div class="observe-me" style="transition-delay:0.16s">
+          <div class="form-heading">Book Your Pipeline Strategy Call</div>
+          <form id="contact-form" class="contact-form" novalidate aria-label="Contact form">
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="cf-name">Name <span aria-hidden="true">*</span></label>
+                <input class="form-input" type="text" id="cf-name" name="name" placeholder="Your full name" required autocomplete="name">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="cf-email">Email <span aria-hidden="true">*</span></label>
+                <input class="form-input" type="email" id="cf-email" name="email" placeholder="you@company.com" required autocomplete="email">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-label" for="cf-phone">Phone</label>
+                <input class="form-input" type="tel" id="cf-phone" name="phone" placeholder="+91 XXXXX XXXXX" autocomplete="tel">
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="cf-company">Company</label>
+                <input class="form-input" type="text" id="cf-company" name="company" placeholder="Your company name" autocomplete="organization">
+              </div>
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="cf-message">Message <span aria-hidden="true">*</span></label>
+              <textarea class="form-textarea" id="cf-message" name="message" placeholder="Tell us about your component category, target geographies, and current outreach challenges..." required></textarea>
+            </div>
+            <div>
+              <button type="submit" class="form-submit" id="form-submit-btn">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8l10.5 0M9 4.5l4 3.5-4 3.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                Send Message
+              </button>
+            </div>
+            <div id="form-status" class="form-status" role="alert" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="site-footer" role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-brand-col">
+      <div class="footer-logo-wrap">
+        <img src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-3.png" alt="GlobalSDO">
+      </div>
+      <p class="footer-tagline">Booked Meetings with Real International Buyers. Built for Industrial Exporters.</p>
+      <nav aria-label="Footer social links">
+        <div class="contact-socials">
+          <a href="https://www.facebook.com/motmtechnologies?mibextid=ZbWKwL" class="contact-social-link" aria-label="Facebook" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.1)">
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style="fill:rgba(255,255,255,0.5)"><path d="M18 10a8 8 0 1 0-9.25 7.903V12.75H6.75v-2.75H8.75V8.25c0-2 1.225-3 2.988-3 .866 0 1.762.078 2.762.23v1.97h-1.25c-.512 0-.75.24-.75.6v1.45h1.938l-.313 2.75H12.5v5.153A8.003 8.003 0 0 0 18 10z"/></svg>
+          </a>
+          <a href="https://in.linkedin.com/company/mot-marketings" class="contact-social-link" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.1)">
+            <svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" style="fill:rgba(255,255,255,0.5)"><path d="M16.338 16.338H13.67v-4.177c0-1-.018-2.285-1.39-2.285-1.393 0-1.607 1.088-1.607 2.213v4.249H8.005V7.75h2.557v1.17h.035c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.713zM4.91 6.575a1.545 1.545 0 1 1 0-3.09 1.545 1.545 0 0 1 0 3.09zm1.337 9.763H3.57V7.75h2.677v8.588zM17.668 2H2.328C1.595 2 1 2.581 1 3.298v13.403C1 17.42 1.595 18 2.328 18h15.34C18.406 18 19 17.42 19 16.701V3.298C19 2.581 18.406 2 17.668 2z"/></svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+    <div>
+      <div class="footer-col-heading">Industries</div>
+      <nav class="footer-links" aria-label="Industry links">
+        <a href="/industries/automotive-auto-components" class="footer-link">Automotive &amp; Auto-Components</a>
+        <a href="/" class="footer-link">Industrial Exporters</a>
+        <a href="/" class="footer-link">Manufacturing</a>
+        <a href="/" class="footer-link">Engineering Products</a>
+      </nav>
+    </div>
+    <div>
+      <div class="footer-col-heading">Contact</div>
+      <div class="footer-links">
+        <a href="mailto:hello@motm.tech" class="footer-link">hello@motm.tech</a>
+        <a href="tel:+918885831688" class="footer-link">+91 8885831688</a>
+        <span class="footer-link" style="cursor:default">Wagholi, Pune-412207</span>
+        <a href="#auto-cta-band" class="footer-link" style="color:rgba(205,62,45,0.8)">Book a Strategy Call</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <nav aria-label="Footer legal">
+      <p class="footer-legal">&copy; 2025 GlobalSDO. All rights reserved.</p>
+    </nav>
+    <p class="footer-disclaimer">Images on this page are representative of the automotive manufacturing sector and are used for illustrative purposes.</p>
+  </div>
+</footer>
+
+<script>
+  'use strict';
+
+  const PROJECT_ID = "globalsdo-3";
+
+  /* ============================================================
+     BODY READY
+     ============================================================ */
+  document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => document.body.classList.add('ready'), 60);
+  });
+
+  /* ============================================================
+     NAV SCROLL STATE
+     ============================================================ */
+  const NAV = document.getElementById('nav');
+  function updateNav() {
+    NAV.classList.toggle('scrolled', window.scrollY > 20);
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  /* ============================================================
+     HAMBURGER
+     ============================================================ */
+  const hamburger = document.getElementById('nav-hamburger');
+  const mobileMenu = document.getElementById('nav-mobile');
+  hamburger.addEventListener('click', () => {
+    const open = hamburger.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', String(open));
+    mobileMenu.classList.toggle('open', open);
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  /* ============================================================
+     INTERSECTION OBSERVER — ENTRANCE ANIMATIONS
+     ============================================================ */
+  const observeEls = document.querySelectorAll('.observe-me, .stagger-child');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    observeEls.forEach(el => io.observe(el));
+  } else {
+    observeEls.forEach(el => el.classList.add('in'));
+  }
+
+  /* ============================================================
+     ANIMATIONS PAUSE ON HIDDEN TAB
+     ============================================================ */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      document.body.classList.add('paused');
+    } else {
+      document.body.classList.remove('paused');
+    }
+  });
+
+  /* ============================================================
+     CONTACT FORM
+     ============================================================ */
+  const contactForm = document.getElementById('contact-form');
+  const formStatus = document.getElementById('form-status');
+  const formSubmitBtn = document.getElementById('form-submit-btn');
+
+  if (contactForm) {
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('cf-name').value.trim();
+      const email = document.getElementById('cf-email').value.trim();
+      const phone = document.getElementById('cf-phone').value.trim();
+      const company = document.getElementById('cf-company').value.trim();
+      const message = document.getElementById('cf-message').value.trim();
+
+      if (!name || !email || !message) {
+        formStatus.className = 'form-status error';
+        formStatus.textContent = 'Please fill in your name, email, and message.';
+        return;
+      }
+
+      formSubmitBtn.disabled = true;
+      formSubmitBtn.textContent = 'Sending…';
+      formStatus.className = 'form-status';
+      formStatus.textContent = '';
+
+      try {
+        const res = await fetch('https://studio.b2botix.ai/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            projectId: PROJECT_ID,
+            name,
+            email,
+            phone,
+            company,
+            message
+          })
+        });
+
+        if (res.ok) {
+          formStatus.className = 'form-status success';
+          formStatus.textContent = 'Message sent. We will be in touch to schedule your pipeline strategy call.';
+          contactForm.reset();
+        } else {
+          let errMsg = 'Something went wrong. Please try again or email us directly.';
+          try {
+            const data = await res.json();
+            if (data && data.error) errMsg = data.error;
+          } catch (_) {}
+          formStatus.className = 'form-status error';
+          formStatus.textContent = errMsg;
+        }
+      } catch (err) {
+        formStatus.className = 'form-status error';
+        formStatus.textContent = 'Could not send your message. Please email hello@motm.tech directly.';
+      } finally {
+        formSubmitBtn.disabled = false;
+        formSubmitBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8l10.5 0M9 4.5l4 3.5-4 3.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> Send Message';
+      }
+    });
+  }
+
+  /* ============================================================
+     PAUSE ANIMATIONS WHEN PAUSED
+     ============================================================ */
+  const pauseStyle = document.createElement('style');
+  pauseStyle.textContent = 'body.paused *, body.paused *::before, body.paused *::after { animation-play-state: paused !important; }';
+  document.head.appendChild(pauseStyle);
+
+  /* ============================================================
+     REDUCED MOTION: SHOW FINAL STATES
+     ============================================================ */
+  const rmq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function applyReducedMotion(matches) {
+    if (matches) {
+      document.querySelectorAll('.observe-me, .stagger-child').forEach(el => el.classList.add('in'));
+    }
+  }
+  applyReducedMotion(rmq.matches);
+  rmq.addEventListener('change', e => applyReducedMotion(e.matches));
+</script>
+</body>
+</html>

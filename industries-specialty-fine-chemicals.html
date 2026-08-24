@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDR for Specialty & Fine Chemical Exporters — International Buyer Outreach | GlobalSDO</title>
+<meta name="description" content="GlobalSDO provides outsourced SDR and international buyer outreach for specialty and fine chemical exporters. Compliance-aware messaging, verified procurement contacts, and qualified meeting handoffs across US, Europe, GCC, and Southeast Asia.">
+<meta property="og:title" content="SDR for Specialty & Fine Chemical Exporters — GlobalSDO">
+<meta property="og:description" content="Outsourced SDR for specialty and fine chemical exporters. Verified procurement contacts, compliance-aware messaging, qualified meeting handoffs.">
+<meta property="og:type" content="website">
+<!-- DEPLOY STEP: patch og:url and og:image with absolute live URL -->
+<meta property="og:url" content="">
+<meta property="og:image" content="">
+<meta name="theme-color" content="#e3e1d4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='4' fill='%23cd3e2d'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='14' fill='%23e3e1d4'>G</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── Brand tokens ────────────────────────────────────────── */
+  :root {
+    --brand-bg: #e3e1d4;
+    --brand-fg: #1c1c1c;
+    --brand-accent: #cd3e2d;
+    --brand-accent-hover: #b03325;
+    --brand-accent-muted: rgba(205,62,45,0.12);
+    --canvas: #e3e1d4;
+    --panel: #d8d5c5;
+    --panel-alt: #ccc9b6;
+    --text-primary: #1c1c1c;
+    --text-secondary: #4a4a42;
+    --text-tertiary: #7a7a6e;
+    --border: rgba(28,28,28,0.12);
+    --border-strong: rgba(28,28,28,0.22);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+    --nav-h: 68px;
+    --section-pad: clamp(72px, 9vw, 120px);
+    --container: 1160px;
+    --radius: 4px;
+    --radius-lg: 8px;
+  }
+
+  /* ── Reset ───────────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    overflow-x: hidden;
+    background: var(--canvas);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  button { border: none; background: none; cursor: pointer; font: inherit; }
+
+  /* ── Skip link ───────────────────────────────────────────── */
+  .skip-link {
+    position: fixed; top: -100%; left: 1rem; z-index: 9999;
+    background: var(--brand-accent); color: #fff;
+    padding: 0.5rem 1rem; border-radius: var(--radius);
+    font-size: 0.875rem; font-weight: 600;
+    transition: top 0.2s;
+  }
+  .skip-link:focus { top: 1rem; }
+
+  /* ── Container ───────────────────────────────────────────── */
+  .container {
+    width: min(var(--container), 100% - 2.5rem);
+    margin-inline: auto;
+  }
+
+  /* ── Fixed background layer ──────────────────────────────── */
+  .bg-env {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 10%, rgba(205,62,45,0.045) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 85% 90%, rgba(28,28,28,0.04) 0%, transparent 60%);
+    animation: bgShift 60s ease-in-out infinite alternate;
+  }
+  @keyframes bgShift {
+    0%   { opacity: 0.7; }
+    100% { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bg-env { animation: none; }
+  }
+
+  /* ── NAV ─────────────────────────────────────────────────── */
+  #nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    height: var(--nav-h);
+    display: flex; align-items: center;
+    background: rgba(227,225,212,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), background 0.3s var(--ease-out);
+  }
+  #nav.scrolled {
+    border-color: var(--border);
+    box-shadow: 0 2px 24px rgba(28,28,28,0.08);
+    background: rgba(227,225,212,0.97);
+  }
+  #nav .container {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 2rem; width: 100%;
+  }
+  .nav-logo-wrap {
+    height: 40px;
+    display: flex; align-items: center;
+    flex-shrink: 0;
+  }
+  .nav-logo-wrap img {
+    height: 100%; width: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 2rem;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--text-secondary);
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+    height: 1px; background: var(--brand-accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.25s var(--ease-out);
+  }
+  .nav-links a:hover { color: var(--text-primary); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-links a.active { color: var(--brand-accent); }
+  .nav-links a.active::after { transform: scaleX(1); }
+  .nav-cta {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0.5rem 1.25rem;
+    background: var(--brand-accent); color: #fff;
+    font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; border-radius: var(--radius);
+    transition: background 0.2s, transform 0.15s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--brand-accent-hover); transform: translateY(-1px); }
+  .nav-hamburger {
+    display: none;
+    flex-direction: column; gap: 5px;
+    width: 28px; height: 28px;
+    align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .nav-hamburger span {
+    display: block; width: 22px; height: 2px;
+    background: var(--text-primary); border-radius: 2px;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+  #nav.open .nav-hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  #nav.open .nav-hamburger span:nth-child(2) { opacity: 0; }
+  #nav.open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-mobile {
+    display: none; position: absolute; top: var(--nav-h); left: 0; right: 0;
+    background: rgba(227,225,212,0.98); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem;
+    flex-direction: column; gap: 1rem;
+  }
+  #nav.open .nav-mobile { display: flex; }
+  .nav-mobile a {
+    font-size: 0.9375rem; font-weight: 500;
+    color: var(--text-secondary); padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+    display: block;
+    transition: color 0.2s;
+  }
+  .nav-mobile a:last-child { border-bottom: none; }
+  .nav-mobile a:hover { color: var(--brand-accent); }
+
+  @media (max-width: 820px) {
+    .nav-links, .nav-cta { display: none; }
+    .nav-hamburger { display: flex; }
+  }
+
+  /* ── Page wrapper ────────────────────────────────────────── */
+  main { position: relative; z-index: 1; }
+
+  /* ── Hero ────────────────────────────────────────────────── */
+  .chem-hero {
+    position: relative;
+    padding-top: calc(var(--nav-h) + clamp(60px, 8vw, 100px));
+    padding-bottom: clamp(72px, 9vw, 120px);
+    overflow: hidden;
+  }
+  .chem-hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .chem-hero-bg img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+  }
+  .chem-hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      108deg,
+      rgba(227,225,212,0.94) 0%,
+      rgba(227,225,212,0.82) 48%,
+      rgba(227,225,212,0.55) 100%
+    );
+  }
+  .chem-hero .container { position: relative; z-index: 1; }
+  .chem-hero-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--brand-accent);
+    margin-bottom: 1.25rem;
+    opacity: 0; transform: translateY(16px);
+    transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+  }
+  .chem-hero-label::before {
+    content: '';
+    display: inline-block; width: 24px; height: 1px;
+    background: var(--brand-accent);
+  }
+  .chem-hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    font-weight: 700; line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    max-width: 38ch;
+    margin-bottom: 1.5rem;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.7s 0.1s var(--ease-out), transform 0.7s 0.1s var(--ease-out);
+  }
+  .chem-hero h1 em {
+    font-style: italic; color: var(--brand-accent);
+  }
+  .chem-hero-body {
+    max-width: 60ch;
+    color: var(--text-secondary);
+    font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
+    line-height: 1.72;
+    margin-bottom: 2.5rem;
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.7s 0.2s var(--ease-out), transform 0.7s 0.2s var(--ease-out);
+  }
+  .chem-hero-actions {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    opacity: 0; transform: translateY(14px);
+    transition: opacity 0.7s 0.32s var(--ease-out), transform 0.7s 0.32s var(--ease-out);
+  }
+  .chem-hero.in .chem-hero-label,
+  .chem-hero.in h1,
+  .chem-hero.in .chem-hero-body,
+  .chem-hero.in .chem-hero-actions {
+    opacity: 1; transform: translateY(0);
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0.875rem 2rem;
+    background: var(--brand-accent); color: #fff;
+    font-size: 0.875rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; border-radius: var(--radius);
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    text-shadow: none;
+  }
+  .btn-primary:hover {
+    background: var(--brand-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(205,62,45,0.25);
+  }
+  @media (pointer: coarse) { .btn-primary { min-height: 44px; } }
+  .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0.875rem 2rem;
+    background: transparent; color: var(--text-primary);
+    font-size: 0.875rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; border-radius: var(--radius);
+    border: 1.5px solid var(--border-strong);
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    text-shadow: none;
+  }
+  .btn-ghost:hover {
+    border-color: var(--brand-accent);
+    color: var(--brand-accent);
+    transform: translateY(-2px);
+  }
+  @media (pointer: coarse) { .btn-ghost { min-height: 44px; } }
+  .chem-hero-stats {
+    display: flex; flex-wrap: wrap; gap: 2.5rem;
+    margin-top: 3.5rem; padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    opacity: 0; transform: translateY(10px);
+    transition: opacity 0.7s 0.44s var(--ease-out), transform 0.7s 0.44s var(--ease-out);
+  }
+  .chem-hero.in .chem-hero-stats { opacity: 1; transform: translateY(0); }
+  .hero-stat {}
+  .hero-stat-num {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.5vw, 2.75rem);
+    font-weight: 700; line-height: 1;
+    color: var(--brand-accent);
+    display: block; margin-bottom: 0.3rem;
+  }
+  .hero-stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-tertiary);
+  }
+
+  /* ── Marquee ─────────────────────────────────────────────── */
+  .marquee-band {
+    position: relative; z-index: 2;
+    background: var(--brand-fg);
+    padding: 0.8rem 0;
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; align-items: center; gap: 0;
+    width: max-content;
+    animation: marqueeScroll 28s linear infinite;
+  }
+  @keyframes marqueeScroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; }
+  }
+  .marquee-item {
+    display: inline-flex; align-items: center; gap: 1.25rem;
+    padding: 0 2rem;
+    white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem; letter-spacing: 0.13em;
+    text-transform: uppercase; color: rgba(227,225,212,0.65);
+  }
+  .marquee-item::after {
+    content: '';
+    display: inline-block; width: 4px; height: 4px;
+    background: var(--brand-accent); border-radius: 50%;
+  }
+  .marquee-item:last-child::after { display: none; }
+
+  /* ── Section headings ────────────────────────────────────── */
+  .section-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--brand-accent);
+    display: flex; align-items: center; gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .section-kicker::before {
+    content: ''; display: block; width: 20px; height: 1px;
+    background: var(--brand-accent);
+    flex-shrink: 0;
+  }
+  .section-heading {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.8vw, 3rem);
+    font-weight: 700; line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+  }
+  .section-heading em { font-style: italic; color: var(--brand-accent); }
+  .section-lede {
+    font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
+    line-height: 1.72; color: var(--text-secondary);
+    max-width: 58ch;
+  }
+  .section-header { margin-bottom: 3.5rem; }
+
+  /* ── Generic in-view entrance ────────────────────────────── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.65s var(--ease-out), transform 0.65s var(--ease-out);
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* ── Pain points ─────────────────────────────────────────── */
+  .chem-pain {
+    background: var(--panel);
+    padding: var(--section-pad) 0;
+  }
+  .pain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .pain-card {
+    background: var(--panel);
+    padding: 2rem 1.75rem;
+    position: relative;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out),
+                background 0.2s;
+  }
+  .pain-card.in { opacity: 1; transform: translateY(0); }
+  .pain-card:hover { background: var(--canvas); }
+  .pain-card-num {
+    font-family: var(--font-mono);
+    font-size: 0.625rem; letter-spacing: 0.16em;
+    color: var(--brand-accent); text-transform: uppercase;
+    margin-bottom: 0.85rem;
+    display: block;
+  }
+  .pain-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.1875rem; font-weight: 600; line-height: 1.25;
+    color: var(--text-primary);
+    margin-bottom: 0.65rem;
+  }
+  .pain-card p {
+    font-size: 0.875rem; line-height: 1.68;
+    color: var(--text-secondary);
+  }
+  .pain-card-bar {
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--brand-accent);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s var(--ease-out);
+  }
+  .pain-card:hover .pain-card-bar { transform: scaleX(1); }
+
+  /* ── Service fit ─────────────────────────────────────────── */
+  .chem-service {
+    padding: var(--section-pad) 0;
+    background: var(--canvas);
+  }
+  .service-grid-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .service-img-col {
+    position: sticky; top: calc(var(--nav-h) + 2rem);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 16px 60px rgba(28,28,28,0.14);
+  }
+  .service-img-col img {
+    width: 100%; aspect-ratio: 4/3;
+    object-fit: cover; object-position: center;
+    display: block;
+  }
+  .service-img-caption {
+    padding: 1rem 1.25rem;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--text-tertiary);
+  }
+  .service-list { display: flex; flex-direction: column; gap: 1px; }
+  .service-item {
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 0;
+    opacity: 0; transform: translateX(16px);
+    transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  }
+  .service-item:first-child { padding-top: 0; }
+  .service-item.in { opacity: 1; transform: translateX(0); }
+  .service-item-header {
+    display: flex; align-items: flex-start; justify-content: space-between;
+    gap: 1rem; cursor: pointer;
+  }
+  .service-item-title {
+    font-family: var(--font-display);
+    font-size: 1.125rem; font-weight: 600; line-height: 1.3;
+    color: var(--text-primary);
+    flex: 1;
+  }
+  .service-item-icon {
+    width: 28px; height: 28px; flex-shrink: 0;
+    border: 1px solid var(--border-strong); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.875rem; color: var(--text-tertiary);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .service-item:hover .service-item-icon {
+    background: var(--brand-accent); color: #fff; border-color: var(--brand-accent);
+  }
+  .service-item-body {
+    font-size: 0.875rem; line-height: 1.7;
+    color: var(--text-secondary);
+    margin-top: 0.75rem;
+    max-height: 0; overflow: hidden;
+    transition: max-height 0.35s var(--ease-out), opacity 0.3s;
+    opacity: 0;
+  }
+  .service-item.expanded .service-item-body { max-height: 300px; opacity: 1; }
+
+  @media (max-width: 860px) {
+    .service-grid-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+    .service-img-col { position: static; }
+  }
+
+  /* ── Proof ───────────────────────────────────────────────── */
+  .chem-proof {
+    background: var(--brand-fg);
+    padding: var(--section-pad) 0;
+    color: rgba(227,225,212,0.9);
+    position: relative; overflow: hidden;
+  }
+  .chem-proof::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 80% at 90% 50%, rgba(205,62,45,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 10% 50%, rgba(227,225,212,0.03) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .chem-proof .section-kicker { color: rgba(205,62,45,0.9); }
+  .chem-proof .section-kicker::before { background: rgba(205,62,45,0.9); }
+  .chem-proof .section-heading { color: #e3e1d4; }
+  .proof-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .proof-body {
+    font-size: clamp(0.9375rem, 1.3vw, 1.0625rem);
+    line-height: 1.75;
+    color: rgba(227,225,212,0.72);
+  }
+  .proof-body p + p { margin-top: 1.25rem; }
+  .proof-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+  .proof-stat-card {
+    background: rgba(227,225,212,0.055);
+    border: 1px solid rgba(227,225,212,0.1);
+    border-radius: var(--radius-lg);
+    padding: 1.75rem;
+    opacity: 0; transform: translateY(18px);
+    transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+  }
+  .proof-stat-card.in { opacity: 1; transform: translateY(0); }
+  .proof-stat-big {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 700; line-height: 1;
+    color: var(--brand-accent);
+    display: block; margin-bottom: 0.4rem;
+  }
+  .proof-stat-label {
+    font-size: 0.875rem; line-height: 1.5;
+    color: rgba(227,225,212,0.65);
+  }
+  .proof-disclaimer {
+    margin-top: 2rem; padding-top: 1.5rem;
+    border-top: 1px solid rgba(227,225,212,0.1);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem; letter-spacing: 0.08em;
+    color: rgba(227,225,212,0.38);
+    line-height: 1.6;
+  }
+
+  @media (max-width: 820px) {
+    .proof-inner { grid-template-columns: 1fr; gap: 3rem; }
+  }
+
+  /* ── CTA band ────────────────────────────────────────────── */
+  .chem-cta {
+    padding: var(--section-pad) 0;
+    background: var(--canvas);
+    position: relative; overflow: hidden;
+  }
+  .chem-cta::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+  }
+  .chem-cta-inner {
+    text-align: center;
+    max-width: 700px; margin-inline: auto;
+    padding: 0 1rem;
+  }
+  .chem-cta .section-heading { font-size: clamp(1.75rem, 3.5vw, 2.625rem); }
+  .chem-cta .section-lede { margin-inline: auto; }
+  .cta-actions {
+    display: flex; flex-wrap: wrap; gap: 1rem;
+    justify-content: center; margin-top: 2.5rem;
+  }
+
+  /* ── Contact section ─────────────────────────────────────── */
+  .contact-section {
+    padding: var(--section-pad) 0;
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .contact-info h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-weight: 700; line-height: 1.2;
+    color: var(--text-primary); margin-bottom: 1rem;
+  }
+  .contact-info p {
+    font-size: 0.9375rem; line-height: 1.7;
+    color: var(--text-secondary); margin-bottom: 2rem;
+    max-width: 38ch;
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+  }
+  .contact-detail-icon {
+    width: 36px; height: 36px; flex-shrink: 0;
+    background: var(--brand-accent-muted);
+    border: 1px solid rgba(205,62,45,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; color: var(--brand-accent);
+    margin-top: 1px;
+  }
+  .contact-detail-text {
+    font-size: 0.875rem; line-height: 1.55;
+    color: var(--text-secondary);
+  }
+  .contact-detail-text a { color: var(--brand-accent); transition: opacity 0.2s; }
+  .contact-detail-text a:hover { opacity: 0.78; }
+  .contact-social {
+    display: flex; gap: 0.75rem; margin-top: 2rem;
+  }
+  .social-link {
+    width: 38px; height: 38px;
+    border: 1px solid var(--border-strong); border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8125rem; color: var(--text-secondary);
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+  .social-link:hover {
+    border-color: var(--brand-accent); color: var(--brand-accent);
+    background: var(--brand-accent-muted);
+  }
+
+  /* Contact form */
+  .contact-form-wrap {}
+  .contact-form-title {
+    font-family: var(--font-display);
+    font-size: 1.375rem; font-weight: 600; line-height: 1.25;
+    color: var(--text-primary); margin-bottom: 1.5rem;
+  }
+  .contact-form {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label {
+    font-family: var(--font-mono);
+    font-size: 0.625rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--text-tertiary);
+  }
+  .form-group input,
+  .form-group textarea {
+    background: var(--canvas);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.7rem 0.9rem;
+    font: 0.9375rem / 1.5 var(--font-body);
+    color: var(--text-primary);
+    width: 100%;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    resize: none;
+    appearance: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--text-tertiary); }
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--brand-accent);
+    box-shadow: 0 0 0 3px rgba(205,62,45,0.1);
+  }
+  .form-group textarea { min-height: 110px; }
+  .form-submit {
+    margin-top: 0.5rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 0.875rem 2rem;
+    background: var(--brand-accent); color: #fff;
+    font-size: 0.875rem; font-weight: 600; letter-spacing: 0.05em;
+    text-transform: uppercase; border-radius: var(--radius);
+    border: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    align-self: flex-start;
+  }
+  .form-submit:hover {
+    background: var(--brand-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(205,62,45,0.22);
+  }
+  @media (pointer: coarse) { .form-submit { min-height: 44px; } }
+  .form-message {
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    font-size: 0.875rem; line-height: 1.5;
+    display: none;
+  }
+  .form-message.success {
+    background: rgba(34,139,34,0.1); color: #1a6e1a;
+    border: 1px solid rgba(34,139,34,0.2);
+    display: block;
+  }
+  .form-message.error {
+    background: rgba(205,62,45,0.08); color: var(--brand-accent);
+    border: 1px solid rgba(205,62,45,0.18);
+    display: block;
+  }
+
+  @media (max-width: 820px) {
+    .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* ── Footer ──────────────────────────────────────────────── */
+  #site-footer {
+    background: var(--brand-fg);
+    padding: 3rem 0 2rem;
+    color: rgba(227,225,212,0.55);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 3rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid rgba(227,225,212,0.1);
+    margin-bottom: 2rem;
+  }
+  .footer-brand-logo {
+    height: 34px; width: auto;
+    object-fit: contain;
+    margin-bottom: 0.75rem;
+    filter: brightness(0) invert(1) opacity(0.85);
+  }
+  .footer-brand-desc {
+    font-size: 0.8125rem; line-height: 1.65;
+    color: rgba(227,225,212,0.5);
+    max-width: 30ch;
+  }
+  .footer-col-title {
+    font-family: var(--font-mono);
+    font-size: 0.625rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: rgba(227,225,212,0.45);
+    margin-bottom: 1rem; display: block;
+  }
+  .footer-col-links {
+    display: flex; flex-direction: column; gap: 0.55rem;
+  }
+  .footer-col-links a {
+    font-size: 0.8125rem; color: rgba(227,225,212,0.55);
+    transition: color 0.2s;
+  }
+  .footer-col-links a:hover { color: rgba(227,225,212,0.9); }
+  .footer-bottom {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 1rem;
+    font-size: 0.75rem;
+  }
+  .footer-copy { color: rgba(227,225,212,0.38); }
+  .footer-disclaimer {
+    font-family: var(--font-mono);
+    font-size: 0.625rem; letter-spacing: 0.06em;
+    color: rgba(227,225,212,0.25);
+    text-align: center;
+    width: 100%;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(227,225,212,0.06);
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 720px) {
+    .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  /* ── Focus visible ───────────────────────────────────────── */
+  :focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 3px;
+    border-radius: var(--radius);
+  }
+
+  /* ── Reduced motion ──────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    .reveal,
+    .chem-hero-label,
+    .chem-hero h1,
+    .chem-hero-body,
+    .chem-hero-actions,
+    .chem-hero-stats,
+    .pain-card,
+    .service-item,
+    .proof-stat-card {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  /* ── Self-drawing SVG line ───────────────────────────────── */
+  .drawn-line {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    transition: stroke-dashoffset 1.4s var(--ease-out);
+  }
+  .drawn-line.in { stroke-dashoffset: 0; }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+<div class="bg-env" aria-hidden="true"></div>
+
+<!-- ── Navigation ── -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <a href="/" class="nav-logo-wrap" aria-label="GlobalSDO — Home">
+      <img
+        src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-3.png"
+        alt="GlobalSDO"
+        width="160" height="40"
+        style="height:40px;width:auto;object-fit:contain;"
+      >
+    </a>
+    <ul class="nav-links" role="list">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="why-globalsdo.html">Why Us</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="industries-automotive-auto-components.html">Automotive</a></li>
+      <li><a href="industries-specialty-fine-chemicals.html" aria-current="page">Chemicals</a></li>
+      <li><a href="industries-api-pharma-intermediates.html">API & Pharma</a></li>
+      <li><a href="industries-engineering-equipment.html">Engineering</a></li>
+      <li><a href="industries-epc-industrial-manufacturing.html">EPC & Manufacturing</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta" aria-label="Book a strategy call">Book a Call</a>
+    <button class="nav-hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="nav-mobile" id="nav-mobile-menu" role="menu">
+      <a href="/" role="menuitem">Home</a>
+      <a href="/industries/specialty-fine-chemicals" role="menuitem">Chemicals</a>
+      <a href="#contact" role="menuitem">Contact</a>
+      <a href="#contact" role="menuitem" class="btn-primary" style="margin-top:0.5rem;text-align:center;">Book a Call</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Main ── -->
+<main id="main" tabindex="-1">
+
+  <!-- ── Hero ── -->
+  <section class="chem-hero" id="chem-hero" aria-label="Hero">
+    <div class="chem-hero-bg" aria-hidden="true">
+      <img
+        src="assets/chem-hero-export-lab.jpg"
+        alt="Specialty chemicals manufacturing facility with procurement professional reviewing spec documentation"
+        loading="eager"
+        decoding="async"
+        width="1920" height="1080"
+      >
+    </div>
+    <div class="container">
+      <span class="chem-hero-label" aria-hidden="true">Specialty &amp; Fine Chemicals — International SDR</span>
+      <h1>International Buyer Outreach for <em>Specialty and Fine Chemical</em> Exporters</h1>
+      <p class="chem-hero-body">Procurement managers at chemical distributors, formulators, and industrial end-users speak in spec sheets, SDS compliance requirements, purity grades, and approved vendor lists. They filter out outreach that does not match their technical register within the first sentence. GlobalSDO is the outsourced SDR team built specifically for industrial exporters who need booked meetings with real procurement buyers in the US, Canada, Europe, GCC, and Southeast Asia.</p>
+      <div class="chem-hero-actions">
+        <a href="#contact" class="btn-primary">Book a Pipeline Strategy Call</a>
+        <a href="#chem-service-fit" class="btn-ghost">See How It Works</a>
+      </div>
+      <div class="chem-hero-stats" aria-label="Key statistics">
+        <div class="hero-stat">
+          <span class="hero-stat-num">140+</span>
+          <span class="hero-stat-label">Businesses Supported</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">100+</span>
+          <span class="hero-stat-label">Engineers &amp; Specialists</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">4</span>
+          <span class="hero-stat-label">Target Regions</span>
+        </div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">1</span>
+          <span class="hero-stat-label">Client per Pod</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Marquee ── -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Specialty Chemicals</span>
+      <span class="marquee-item">Fine Chemicals</span>
+      <span class="marquee-item">Chemical Distributors</span>
+      <span class="marquee-item">Formulation Inputs</span>
+      <span class="marquee-item">Industrial End-Users</span>
+      <span class="marquee-item">REACH Compliance</span>
+      <span class="marquee-item">SDS Documentation</span>
+      <span class="marquee-item">Procurement Buyers</span>
+      <span class="marquee-item">US Market Outreach</span>
+      <span class="marquee-item">European Buyers</span>
+      <span class="marquee-item">GCC Procurement</span>
+      <span class="marquee-item">Southeast Asia</span>
+      <span class="marquee-item">Approved Vendor Lists</span>
+      <span class="marquee-item">Purity Grades</span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item">Specialty Chemicals</span>
+      <span class="marquee-item">Fine Chemicals</span>
+      <span class="marquee-item">Chemical Distributors</span>
+      <span class="marquee-item">Formulation Inputs</span>
+      <span class="marquee-item">Industrial End-Users</span>
+      <span class="marquee-item">REACH Compliance</span>
+      <span class="marquee-item">SDS Documentation</span>
+      <span class="marquee-item">Procurement Buyers</span>
+      <span class="marquee-item">US Market Outreach</span>
+      <span class="marquee-item">European Buyers</span>
+      <span class="marquee-item">GCC Procurement</span>
+      <span class="marquee-item">Southeast Asia</span>
+      <span class="marquee-item">Approved Vendor Lists</span>
+      <span class="marquee-item">Purity Grades</span>
+    </div>
+  </div>
+
+  <!-- ── Pain Points ── -->
+  <section class="chem-pain" id="chem-pain-points" aria-label="Where pipelines break down">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-kicker" aria-hidden="true">Pipeline Breakdown</p>
+        <h2 class="section-heading">Where Specialty Chemical Export <em>Pipelines Break Down</em></h2>
+        <p class="section-lede">Most specialty and fine chemical exporters already know their product is competitive. The breakdown happens before the buyer ever sees a spec sheet.</p>
+      </div>
+      <div class="pain-grid" role="list">
+
+        <article class="pain-card" role="listitem">
+          <div class="pain-card-bar" aria-hidden="true"></div>
+          <span class="pain-card-num">01</span>
+          <h3>Compliance and Certification Gatekeeping</h3>
+          <p>International procurement teams for chemical inputs screen suppliers against approved vendor lists, REACH compliance, SDS documentation requirements, and country-specific import regulations. Outreach that does not acknowledge this qualification layer gets discarded at first contact.</p>
+        </article>
+
+        <article class="pain-card" role="listitem">
+          <div class="pain-card-bar" aria-hidden="true"></div>
+          <span class="pain-card-num">02</span>
+          <h3>Distinguishing Real Buyers from Price-Shopping Inquiries</h3>
+          <p>Inbound inquiries from trade portals and directories are dominated by intermediaries and price-shoppers who have no intent to place a long-term order. Without structured buyer qualification, your sales team wastes time on conversations that will never convert.</p>
+        </article>
+
+        <article class="pain-card" role="listitem">
+          <div class="pain-card-bar" aria-hidden="true"></div>
+          <span class="pain-card-num">03</span>
+          <h3>Outdated and Generic Contact Databases</h3>
+          <p>Most contact databases carry outdated job titles, incorrect plant-level contacts, or distributor contacts two levels removed from the actual procurement decision-maker. Outreach built on unverified data produces low reply rates and no pipeline.</p>
+        </article>
+
+        <article class="pain-card" role="listitem">
+          <div class="pain-card-bar" aria-hidden="true"></div>
+          <span class="pain-card-num">04</span>
+          <h3>Cross-Border Outreach Deliverability</h3>
+          <p>Email deliverability to procurement inboxes in the US, Europe, and GCC degrades quickly when outreach is not managed with technical care. Spam filtering, regional compliance rules, and sender reputation all affect whether your message reaches the right person.</p>
+        </article>
+
+        <article class="pain-card" role="listitem">
+          <div class="pain-card-bar" aria-hidden="true"></div>
+          <span class="pain-card-num">05</span>
+          <h3>Wrong Targeting at the Account and Contact Level</h3>
+          <p>Reaching the right company is only half the problem. Chemical procurement decisions typically involve procurement managers, quality assurance leads, and plant or formulation operations. Single-threaded outreach to one contact stalls when that contact is unavailable or not the actual decision-maker.</p>
+        </article>
+
+        <article class="pain-card" role="listitem">
+          <div class="pain-card-bar" aria-hidden="true"></div>
+          <span class="pain-card-num">06</span>
+          <h3>No Structured or Predictable Pipeline</h3>
+          <p>Over-reliance on referrals and trade show contacts produces a pipeline that is inconsistent and unforecastable. Without a structured outbound process, exporters have no visibility into which international accounts are in-market and no repeatable way to generate new opportunities.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Service Fit ── -->
+  <section class="chem-service" id="chem-service-fit" aria-label="How GlobalSDO maps to chemical export needs">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-kicker" aria-hidden="true">Service Fit</p>
+        <h2 class="section-heading">How GlobalSDO Maps to <em>Chemical Export</em> Sales Realities</h2>
+        <p class="section-lede">Our services were built around industrial and chemical export sales cycles, not repurposed from a SaaS agency playbook.</p>
+      </div>
+      <div class="service-grid-wrap">
+        <div class="service-img-col reveal">
+          <img
+            src="assets/chem-service-outreach.jpg"
+            alt="International chemical export outreach with compliance documents and global buyer mapping"
+            loading="lazy"
+            decoding="async"
+            width="1920" height="1080"
+          >
+          <div class="service-img-caption" aria-hidden="true">Compliance-aware outreach · Multi-stakeholder targeting · Verified procurement contacts</div>
+        </div>
+        <div class="service-list" id="service-accordion" role="list">
+
+          <article class="service-item" role="listitem">
+            <div class="service-item-header" role="button" tabindex="0" aria-expanded="false" aria-controls="svc-body-1">
+              <h3 class="service-item-title">Verified Account Research and ICP Definition</h3>
+              <span class="service-item-icon" aria-hidden="true">+</span>
+            </div>
+            <div class="service-item-body" id="svc-body-1" aria-hidden="true">
+              We define your ideal customer profile at the account and contact level: industry segment, geography, company size, application type, and procurement structure. Then we build a verified contact list targeting the actual decision-makers, including procurement managers, quality leads, and plant operations contacts at distributors, formulators, and industrial end-users in your target markets.
+            </div>
+          </article>
+
+          <article class="service-item" role="listitem">
+            <div class="service-item-header" role="button" tabindex="0" aria-expanded="false" aria-controls="svc-body-2">
+              <h3 class="service-item-title">Compliance-Aware Outreach Messaging</h3>
+              <span class="service-item-icon" aria-hidden="true">+</span>
+            </div>
+            <div class="service-item-body" id="svc-body-2" aria-hidden="true">
+              Our SDR team writes and delivers outreach that acknowledges the vendor qualification process, references relevant compliance context (REACH, SDS documentation, purity or grade specifications), and positions your company as a supplier worth evaluating, not just another cold inquiry. This is the language that gets a response from a technical procurement buyer.
+            </div>
+          </article>
+
+          <article class="service-item" role="listitem">
+            <div class="service-item-header" role="button" tabindex="0" aria-expanded="false" aria-controls="svc-body-3">
+              <h3 class="service-item-title">Multi-Stakeholder Outreach Across Procurement, Quality, and Plant Operations</h3>
+              <span class="service-item-icon" aria-hidden="true">+</span>
+            </div>
+            <div class="service-item-body" id="svc-body-3" aria-hidden="true">
+              Chemical procurement decisions are rarely made by a single contact. We use a committee-level outreach approach that maps the buying group at each target account and runs coordinated outreach across procurement, quality assurance, and plant or formulation operations stakeholders. This reduces the risk of a deal stalling because one contact goes quiet.
+            </div>
+          </article>
+
+          <article class="service-item" role="listitem">
+            <div class="service-item-header" role="button" tabindex="0" aria-expanded="false" aria-controls="svc-body-4">
+              <h3 class="service-item-title">Cross-Border Email Deliverability and Omnichannel Execution</h3>
+              <span class="service-item-icon" aria-hidden="true">+</span>
+            </div>
+            <div class="service-item-body" id="svc-body-4" aria-hidden="true">
+              Outreach runs across email, LinkedIn, calling, and WhatsApp with time-zone-aware scheduling for your target regions. We manage sender reputation, domain health, and regional compliance to maintain deliverability to procurement inboxes in the US, Europe, GCC, and Southeast Asia.
+            </div>
+          </article>
+
+          <article class="service-item" role="listitem">
+            <div class="service-item-header" role="button" tabindex="0" aria-expanded="false" aria-controls="svc-body-5">
+              <h3 class="service-item-title">Qualified Meeting Handoffs, Not Raw Lead Lists</h3>
+              <span class="service-item-icon" aria-hidden="true">+</span>
+            </div>
+            <div class="service-item-body" id="svc-body-5" aria-hidden="true">
+              We hand off meetings that have been qualified against your defined criteria: right company, right contact role, genuine purchase intent, and awareness of your product offering and supply origin. Your sales team enters each call with context, not a cold introduction.
+            </div>
+          </article>
+
+          <article class="service-item" role="listitem">
+            <div class="service-item-header" role="button" tabindex="0" aria-expanded="false" aria-controls="svc-body-6">
+              <h3 class="service-item-title">Dedicated Pod Model for Your Account</h3>
+              <span class="service-item-icon" aria-hidden="true">+</span>
+            </div>
+            <div class="service-item-body" id="svc-body-6" aria-hidden="true">
+              Your engagement runs through a dedicated team: a strategist, SDRs, and data and operations support assigned to your account only. The pod learns your product grades, regulatory positioning, and target market priorities during onboarding and applies that context to every outreach interaction.
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Proof ── -->
+  <section class="chem-proof" id="chem-proof" aria-label="Track record and vertical focus">
+    <div class="container">
+      <div class="proof-inner">
+        <div>
+          <div class="reveal">
+            <p class="section-kicker" aria-hidden="true">Track Record</p>
+            <h2 class="section-heading">Why Chemical Exporters Work with GlobalSDO</h2>
+          </div>
+          <div class="proof-body reveal">
+            <p>GlobalSDO has supported 140+ businesses across industrial and engineering export verticals, including specialty and fine chemical exporters. The team has 100+ engineers and specialists who bring operational and technical fluency to outbound execution.</p>
+            <p>The specialty and fine chemicals vertical is one where competing SDR content is almost entirely absent. The major generalist SDR agencies have not built export-framed outreach programs for chemical exporters. That gap is one GlobalSDO occupies by design, with messaging frameworks, account research processes, and outreach cadences built specifically for chemical procurement buyers.</p>
+            <p>Client details are not published without permission. The track record above reflects actual businesses supported across our industrial export practice.</p>
+          </div>
+          <p class="proof-disclaimer">Client details not published without permission. Track record reflects actual businesses supported across our industrial export practice.</p>
+        </div>
+        <div class="proof-sidebar">
+          <div class="proof-stat-card">
+            <span class="proof-stat-big">140+</span>
+            <p class="proof-stat-label">Businesses supported across industrial and engineering export verticals</p>
+          </div>
+          <div class="proof-stat-card">
+            <span class="proof-stat-big">100+</span>
+            <p class="proof-stat-label">Engineers and specialists bringing technical fluency to outbound execution</p>
+          </div>
+          <div class="proof-stat-card">
+            <span class="proof-stat-big">0</span>
+            <p class="proof-stat-label">Competing SDR agencies with dedicated export-framed outreach for chemical exporters</p>
+          </div>
+          <div class="proof-stat-card">
+            <span class="proof-stat-big">1:1</span>
+            <p class="proof-stat-label">Dedicated pod per client — never a shared team across competing accounts</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA Band ── -->
+  <section class="chem-cta" id="chem-cta-band" aria-label="Get started">
+    <div class="container">
+      <div class="chem-cta-inner reveal">
+        <!-- SVG drawn line above heading -->
+        <svg width="120" height="24" viewBox="0 0 120 24" fill="none" aria-hidden="true" style="margin:0 auto 1.5rem;display:block;" class="cta-svg-line">
+          <line x1="0" y1="12" x2="120" y2="12" stroke="var(--brand-accent)" stroke-width="1.5" class="drawn-line"/>
+        </svg>
+        <p class="section-kicker" style="justify-content:center;" aria-hidden="true">Next Step</p>
+        <h2 class="section-heading">Ready to Build a Predictable Pipeline of <em>International Chemical Buyers?</em></h2>
+        <p class="section-lede">If your specialty or fine chemical export business depends on referrals and trade show contacts for new business, a pipeline strategy call is the right starting point. We will review your current target markets, ICP definition, and outreach approach, and give you a clear picture of where the gaps are and how structured outbound can close them.</p>
+        <div class="cta-actions">
+          <a href="#contact" class="btn-primary">Book a Free Pipeline Strategy Call</a>
+          <a href="mailto:hello@motm.tech" class="btn-ghost">Email Us Directly</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ── -->
+  <section class="contact-section" id="contact" aria-label="Contact GlobalSDO">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p class="section-kicker" aria-hidden="true">Get in Touch</p>
+          <h2>Start with a Pipeline Strategy Call</h2>
+          <p>Tell us about your target markets and we will outline a structured outbound approach for your specialty chemical export business.</p>
+          <div class="contact-details">
+            <div class="contact-detail">
+              <div class="contact-detail-icon" aria-hidden="true">✉</div>
+              <div class="contact-detail-text">
+                <strong style="display:block;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;font-family:var(--font-mono);color:var(--text-tertiary);margin-bottom:0.2rem;">Email</strong>
+                <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon" aria-hidden="true">☎</div>
+              <div class="contact-detail-text">
+                <strong style="display:block;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;font-family:var(--font-mono);color:var(--text-tertiary);margin-bottom:0.2rem;">Phone</strong>
+                <a href="tel:+918885831688">+91 8885831688</a>
+              </div>
+            </div>
+            <div class="contact-detail">
+              <div class="contact-detail-icon" aria-hidden="true">⊙</div>
+              <div class="contact-detail-text">
+                <strong style="display:block;font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;font-family:var(--font-mono);color:var(--text-tertiary);margin-bottom:0.2rem;">Address</strong>
+                Beside Mahindra Showroom, First Floor, Reality Warehousing Pvt Ltd, Gat No.-1337/1, Pune-Nagar Road, Wagholi, Pune-412207
+              </div>
+            </div>
+          </div>
+          <div class="contact-social" aria-label="Social media links">
+            <a href="https://www.facebook.com/motmtechnologies?mibextid=ZbWKwL" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="https://in.linkedin.com/company/mot-marketings" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="http://13.126.115.53" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Website">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="contact-form-wrap reveal">
+          <h3 class="contact-form-title">Send Us a Message</h3>
+          <form class="contact-form" id="contact-form-main" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cf-name-main">Name</label>
+                <input type="text" id="cf-name-main" name="name" placeholder="Your name" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="cf-email-main">Email</label>
+                <input type="email" id="cf-email-main" name="email" placeholder="your@email.com" required autocomplete="email">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cf-phone-main">Phone</label>
+                <input type="tel" id="cf-phone-main" name="phone" placeholder="+1 555 000 0000" autocomplete="tel">
+              </div>
+              <div class="form-group">
+                <label for="cf-company-main">Company</label>
+                <input type="text" id="cf-company-main" name="company" placeholder="Your company" autocomplete="organization">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cf-message-main">Message</label>
+              <textarea id="cf-message-main" name="message" placeholder="Tell us about your target markets and export goals…" required></textarea>
+            </div>
+            <div class="form-message" id="form-msg-main" role="alert" aria-live="polite"></div>
+            <button type="submit" class="form-submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ── Footer ── -->
+<footer id="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a href="/" aria-label="GlobalSDO — Home">
+          <img
+            src="https://pvrcpiefixytcqxneunr.supabase.co/storage/v1/object/public/lpb-images/logos/globalsdo-3.png"
+            alt="GlobalSDO"
+            class="footer-brand-logo"
+            width="140" height="34"
+          >
+        </a>
+        <p class="footer-brand-desc">Booked meetings with real international buyers. Built for industrial exporters.</p>
+      </div>
+      <div>
+        <span class="footer-col-title">Industries</span>
+        <nav class="footer-col-links" aria-label="Industries navigation">
+          <a href="/industries/specialty-fine-chemicals">Specialty &amp; Fine Chemicals</a>
+          <a href="/">Industrial Exporters</a>
+          <a href="/">Engineering Products</a>
+        </nav>
+      </div>
+      <div>
+        <span class="footer-col-title">Company</span>
+        <nav class="footer-col-links" aria-label="Company navigation">
+          <a href="/">Home</a>
+          <a href="#contact">Contact</a>
+          <a href="mailto:hello@motm.tech">hello@motm.tech</a>
+          <a href="tel:+918885831688">+91 8885831688</a>
+        </nav>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2024 GlobalSDO. All rights reserved.</p>
+      <p class="footer-copy" style="font-family:var(--font-mono);font-size:0.625rem;letter-spacing:0.08em;">Wagholi, Pune, India</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  'use strict';
+  const PROJECT_ID = "globalsdo-3";
+
+  /* ── Nav scroll & hamburger ── */
+  const navEl = document.getElementById('nav');
+  const hamburger = navEl.querySelector('.nav-hamburger');
+
+  window.addEventListener('scroll', () => {
+    navEl.classList.toggle('scrolled', window.scrollY > 24);
+  }, { passive: true });
+
+  hamburger.addEventListener('click', () => {
+    const open = navEl.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+  });
+
+  /* close menu when a nav-mobile link is clicked */
+  navEl.querySelectorAll('.nav-mobile a').forEach(a => {
+    a.addEventListener('click', () => {
+      navEl.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  /* ── IntersectionObserver for reveal animations ── */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  /* hero section */
+  const heroSection = document.querySelector('.chem-hero');
+  if (heroSection) {
+    io.observe(heroSection);
+  }
+
+  /* all reveal elements */
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* pain cards with stagger */
+  document.querySelectorAll('.pain-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 60}ms`;
+    io.observe(card);
+  });
+
+  /* service items with stagger */
+  document.querySelectorAll('.service-item').forEach((item, i) => {
+    item.style.transitionDelay = `${i * 70}ms`;
+    io.observe(item);
+  });
+
+  /* proof stat cards with stagger */
+  document.querySelectorAll('.proof-stat-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 90}ms`;
+    io.observe(card);
+  });
+
+  /* drawn SVG lines */
+  document.querySelectorAll('.drawn-line').forEach(line => {
+    const svgParent = line.closest('svg');
+    if (svgParent) {
+      const lineIo = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            line.classList.add('in');
+            lineIo.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.5 });
+      lineIo.observe(svgParent);
+    }
+  });
+
+  /* ── Service accordion ── */
+  document.querySelectorAll('.service-item-header').forEach(header => {
+    const toggle = () => {
+      const item = header.closest('.service-item');
+      const expanded = item.classList.toggle('expanded');
+      header.setAttribute('aria-expanded', expanded);
+      const body = header.nextElementSibling;
+      if (body) body.setAttribute('aria-hidden', !expanded);
+      const icon = header.querySelector('.service-item-icon');
+      if (icon) icon.textContent = expanded ? '−' : '+';
+    };
+
+    header.addEventListener('click', toggle);
+    header.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+
+  /* ── Contact form submission ── */
+  function setupContactForm(formId, msgId) {
+    const form = document.getElementById(formId);
+    const msgEl = document.getElementById(msgId);
+    if (!form || !msgEl) return;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('.form-submit');
+      const origText = submitBtn.textContent;
+      submitBtn.textContent = 'Sending…';
+      submitBtn.disabled = true;
+      msgEl.className = 'form-message';
+      msgEl.textContent = '';
+
+      const data = {
+        projectId: PROJECT_ID,
+        name: form.querySelector('[name="name"]').value.trim(),
+        email: form.querySelector('[name="email"]').value.trim(),
+        phone: form.querySelector('[name="phone"]').value.trim(),
+        company: form.querySelector('[name="company"]').value.trim(),
+        message: form.querySelector('[name="message"]').value.trim()
+      };
+
+      try {
+        const res = await fetch('https://studio.b2botix.ai/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (res.ok) {
+          msgEl.className = 'form-message success';
+          msgEl.textContent = 'Message sent. We will be in touch within one business day.';
+          form.reset();
+        } else {
+          let errText = 'Something went wrong. Please try again or email us directly.';
+          try {
+            const body = await res.json();
+            if (body && body.error) errText = body.error;
+          } catch (_) {}
+          msgEl.className = 'form-message error';
+          msgEl.textContent = errText;
+        }
+      } catch (_) {
+        msgEl.className = 'form-message error';
+        msgEl.textContent = 'Unable to send. Please email hello@motm.tech directly.';
+      } finally {
+        submitBtn.textContent = origText;
+        submitBtn.disabled = false;
+      }
+    });
+  }
+
+  setupContactForm('contact-form-main', 'form-msg-main');
+
+  /* ── Pause animations on hidden tab ── */
+  document.addEventListener('visibilitychange', () => {
+    document.body.classList.toggle('paused', document.hidden);
+  });
+
+  /* paused state */
+  const pauseStyle = document.createElement('style');
+  pauseStyle.textContent = `
+    body.paused *, body.paused *::before, body.paused *::after {
+      animation-play-state: paused !important;
+    }
+  `;
+  document.head.appendChild(pauseStyle);
+
+  /* remove stagger delays after entrance so hover/transition isn't delayed */
+  document.querySelectorAll('.pain-card').forEach(card => {
+    const ioClean = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          setTimeout(() => { card.style.transitionDelay = '0s'; }, 600);
+          ioClean.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    ioClean.observe(card);
+  });
+
+  document.querySelectorAll('.service-item').forEach(item => {
+    const ioClean = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          setTimeout(() => { item.style.transitionDelay = '0s'; }, 700);
+          ioClean.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    ioClean.observe(item);
+  });
+</script>
+</body>
+</html>
